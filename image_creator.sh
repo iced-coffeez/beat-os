@@ -170,6 +170,7 @@ mount -t tmpfs tmpfs /tmp
 
 if [ ! -e /bin/java ]; then
 	# ln -s /var/jvm/bin/java /bin/java
+	:
 fi
 
 export ENV=/etc/profile
@@ -252,6 +253,7 @@ mount -t tmpfs tmpfs /tmp
 
 if [ ! -e /bin/java ]; then
 	# ln -s /var/jvm/bin/java /bin/java
+	:
 fi
 
 export ENV=/etc/profile
@@ -292,7 +294,7 @@ sudo grub-install \
   --boot-directory=/tmp/beatos/boot \
   --removable \
   --recheck
- 
+
 # sudo grub-install --no-floppy --root-directory=/tmp/beatos "$LOOP_DEV"
 
 sudo mkdir -p /tmp/beatos/boot/grub

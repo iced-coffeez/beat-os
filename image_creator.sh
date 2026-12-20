@@ -103,13 +103,20 @@ sudo mount "$EFI_DEV" /tmp/beatos/boot/efi
 
 echo "Creating directories..."
 
-sudo mkdir -p /tmp/beatos/{dev,proc,sys,run,tmp,lib,etc,sbin,opt,usr,mnt,var}
+sudo mkdir -p /tmp/beatos/{bin,dev,proc,sys,run,tmp,lib,etc,sbin,opt,usr,mnt,var}
+
+echo "Compiling package manager..."
+echo "> g++ -O2 -std=c++17 -static-libgcc -static-libstdc++ pkg.cpp -o pkg -lcrypto -lz"
+g++ -O2 -std=c++17 -static-libgcc -static-libstdc++ pkg.cpp -o pkg -lcrypto -lz
 
 echo "Copying contents... [Essentials]"
 
 sudo mkdir -p /tmp/beatos/boot
 sudo cp bzImage /tmp/beatos/boot/vmlinuz-beatOS
 sudo cp initramfs.cpio /tmp/beatos/boot/initramfs-beatOS.cpio.gz
+sudo cp pkg /tmp/beatos/bin/pkg
+sudo chmod +x /tmp/beatos/bin/pkg
+sudo chmod +x /tmp/beatos/lib64/ld-linux-x86-64.so.2
 
 sudo cp -a lib_include/. /tmp/beatos/
 
@@ -182,7 +189,7 @@ fi
 
 if [ ! -f /bin/pkg ]; then
 	echo "#!/bin/sh" > /bin/pkg
-	echo 'exec java -Xms1800M -cp /var/apps/pkg pkg "$@"' >> /bin/pkg
+	echo 'echo yo twin the package manager died somehow... please reinstall or recompile.' >> /bin/pkg
 	chmod +x /bin/pkg
 fi
 
@@ -254,6 +261,12 @@ mount -t tmpfs tmpfs /tmp
 if [ ! -e /bin/java ]; then
 	# ln -s /var/jvm/bin/java /bin/java
 	:
+fi
+
+if [ ! -f /bin/pkg ]; then
+	echo "#!/bin/sh" > /bin/pkg
+	echo 'echo yo twin the package manager died somehow... please reinstall or recompile.' >> /bin/pkg
+	chmod +x /bin/pkg
 fi
 
 export ENV=/etc/profile

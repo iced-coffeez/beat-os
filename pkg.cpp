@@ -327,6 +327,9 @@ static void checkAndUpgrade(const std::string& pkg, const std::string& version) 
     std::string body;
     int status = httpGetRange("https://repo.beatos.org/" + pkg + ".bpk",
                               "bytes=0-64", body);
+    if (status == 404)  // legacy .boxpkg fallback
+        status = httpGetRange("https://repo.beatos.org/" + pkg + ".boxpkg",
+                              "bytes=0-64", body);
     if (status == 0) {
         std::cout << "[!] Servers unaccessable? Error: wget failed\n";
         return;
@@ -798,6 +801,11 @@ static void install(const std::string& pkg) {
         std::cout << "Attempting to install global package \"" << pkg << "\"...\n";
         std::string downloadUrl = "https://repo.beatos.org/" + pkg + ".bpk";
         int headStatus = httpHead(downloadUrl);
+        if (headStatus == 404) {
+            // Legacy fallback: older repo packages use .boxpkg.
+            downloadUrl = "https://repo.beatos.org/" + pkg + ".boxpkg";
+            headStatus = httpHead(downloadUrl);
+        }
         if (headStatus == 404) {
             std::cout << "[X] Package \"" << pkg << "\" not found in beat!os repository.\n";
             return;

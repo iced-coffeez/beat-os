@@ -2,6 +2,8 @@
 set -euo pipefail
 
 bt="${1:-}"
+EFI_LOOP=""
+ROOT_LOOP=""
 
 # sfix="${2:-}"
 
@@ -29,6 +31,13 @@ cleanup() {
 		echo "No loop device to detach"
 	fi
 
+	if [[ -n "${EFI_LOOP:-}" ]]; then
+		sudo losetup -d "$EFI_LOOP" || true
+	fi
+	if [[ -n "${ROOT_LOOP:-}" ]]; then
+		sudo losetup -d "$ROOT_LOOP" || true
+	fi
+
 	sudo rm -rf /tmp/beatos 2>/dev/null || true
 
 	rm -f initramfs.cpio
@@ -46,6 +55,13 @@ fi
 cd initramfs
 
 cp ../.version .
+
+# Restore busybox applet hardlinks if a copy broke them (rsync w/o -H
+# turns 274 hardlinks into 274 full copies and cpio balloons).
+for f in bin/*; do
+	[ "$f" = "bin/busybox" ] && continue
+	[ "$f" -ef bin/busybox ] || ln -f bin/busybox "$f" 2>/dev/null || ln -sf busybox "$f"
+done
 
 find . | cpio -o -H newc | gzip > ../initramfs.cpio
 
@@ -89,6 +105,18 @@ EFI_DEV="${LOOP_DEV}p2"
 ROOT_DEV="${LOOP_DEV}p3"
 
 sudo partprobe "$LOOP_DEV" || true
+
+# Docker Desktop's VM has no udev, so partition nodes never appear.
+# Fall back to per-partition offset loop devices (layout is fixed:
+# ESP at 4MiB/64MiB, ROOT at 104MiB to end minus backup GPT reserve).
+if [ ! -b "$EFI_DEV" ]; then
+	echo "No partition nodes (docker?), using offset loop devices..."
+	IMG_SIZE=$(stat -c%s beatos.img)
+	EFI_LOOP=$(sudo losetup -f --show --offset 4194304 --sizelimit 67108864 beatos.img)
+	ROOT_LOOP=$(sudo losetup -f --show --offset 109051904 --sizelimit $((IMG_SIZE - 109051904 - 1048576)) beatos.img)
+	EFI_DEV="$EFI_LOOP"
+	ROOT_DEV="$ROOT_LOOP"
+fi
 
 echo "Formatting image..."
 sudo mkfs.vfat -F32 "$EFI_DEV"

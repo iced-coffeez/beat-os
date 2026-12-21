@@ -15,6 +15,9 @@ RUN apt-get update && apt-get install -y \
     ovmf \
     wget \
     curl \
+    g++ \
+    zlib1g-dev \
+    libssl-dev \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /beatos

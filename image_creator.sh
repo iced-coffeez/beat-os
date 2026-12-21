@@ -144,9 +144,8 @@ sudo cp bzImage /tmp/beatos/boot/vmlinuz-beatOS
 sudo cp initramfs.cpio /tmp/beatos/boot/initramfs-beatOS.cpio.gz
 sudo cp pkg /tmp/beatos/bin/pkg
 sudo chmod +x /tmp/beatos/bin/pkg
-sudo chmod +x /tmp/beatos/lib64/ld-linux-x86-64.so.2
-
 sudo cp -a lib_include/. /tmp/beatos/
+sudo chmod +x /tmp/beatos/lib64/ld-linux-x86-64.so.2
 
 # echo "Copying contents... [2/2 Java]"
 

@@ -28,6 +28,7 @@
 #include <string>
 #include <vector>
 
+#include <fcntl.h>
 #include <sys/stat.h>
 #include <sys/types.h>
 #include <sys/wait.h>
@@ -99,9 +100,13 @@ static bool writeFileBytes(const std::string& path, const unsigned char* data, s
 }
 
 // Run a process inheriting stdio (Java ProcessBuilder.inheritIO().waitFor()).
-static int runProcess(const std::vector<std::string>& argv) {
+static int runProcess(const std::vector<std::string>& argv, bool quietStderr = false) {
     pid_t pid = fork();
     if (pid == 0) {
+        if (quietStderr) {
+            int devnull = open("/dev/null", O_WRONLY);
+            if (devnull >= 0) { dup2(devnull, STDERR_FILENO); close(devnull); }
+        }
         std::vector<char*> a;
         for (auto& s : argv) a.push_back(const_cast<char*>(s.c_str()));
         a.push_back(nullptr);
@@ -122,6 +127,10 @@ static int runCapture(const std::vector<std::string>& argv, std::string& out) {
     pid_t pid = fork();
     if (pid == 0) {
         dup2(pipefd[1], STDOUT_FILENO);
+        // wget yaps on stderr (TLS notes, 206 "errors"); pkg reports its
+        // own errors, so keep the child's stderr out of the terminal.
+        int devnull = open("/dev/null", O_WRONLY);
+        if (devnull >= 0) { dup2(devnull, STDERR_FILENO); close(devnull); }
         close(pipefd[0]); close(pipefd[1]);
         std::vector<char*> a;
         for (auto& s : argv) a.push_back(const_cast<char*>(s.c_str()));
@@ -173,14 +182,22 @@ static bool base64Decode(const std::string& in, std::vector<unsigned char>& out)
 static std::vector<std::string> wgetBase() {
     // busybox wget has no --ca-certificate; ssl_client reads the CA bundle
     // from /etc/ssl/certs/ca-certificates.crt by default.
-    return {"wget", "-q", "-U", "beat-pkg"};
+    // --no-check-certificate: BusyBox wget cannot validate certs anyway and
+    // prints "note: TLS certificate validation not implemented" on every
+    // HTTPS request unless this flag is passed. Package trust comes from
+    // the repo signing key, not TLS.
+    return {"wget", "-q", "--no-check-certificate", "-U", "beat-pkg"};
 }
 // GET with Range header; returns HTTP status (404 on any failure), body in out.
 static int httpGetRange(const std::string& url, const std::string& range, std::string& body) {
     auto a = wgetBase();
     a.insert(a.end(), {"--header=Range: " + range, "-O", "-", url});
     int rc = runCapture(a, body);
-    return rc == 0 ? 200 : 404;
+    // BusyBox wget treats HTTP 206 Partial Content as an error and exits
+    // nonzero even though it delivered the requested bytes. If the body
+    // came back with the package version line, the range request worked.
+    if (rc == 0 || startsWith(trim(body), "version=")) return 200;
+    return 404;
 }
 // HEAD-ish check via spider; returns 200 or 404.
 static int httpHead(const std::string& url) {
@@ -193,7 +210,7 @@ static int httpHead(const std::string& url) {
 static bool httpDownload(const std::string& url, const std::string& dest) {
     auto a = wgetBase();
     a.insert(a.end(), {"-O", dest, url});
-    return runProcess(a) == 0;
+    return runProcess(a, true) == 0;  // quiet wget stderr
 }
 
 // ---------------------------------------------------------------- zip extraction

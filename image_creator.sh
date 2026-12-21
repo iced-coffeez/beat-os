@@ -232,7 +232,7 @@ fi
 mkdir -p /tmp/lower_root /tmp/overlay /mnt/root
 
 if [ ! -f /etc/resolv.conf ]; then
-	echo "nameserver 8.8.8.8" > /etc/resolv.conf
+	echo "nameserver 1.1.1.1" > /etc/resolv.conf
 fi
 
 cp -a /bin /sbin /lib /lib64 /opt /etc /usr /mnt /var /tmp/lower_root

@@ -164,8 +164,8 @@ sudo mkdir -p /tmp/beatos/lib /tmp/beatos/lib64
 #     sudo ldd "$lib" 2>/dev/null | grep "=>" | awk '{print $3}' | sudo xargs -I '{}' cp -v '{}' /tmp/beatos/lib/ 2>/dev/null || true
 # done
 
-sudo cp /lib64/ld-linux-x86-64.so.2 /tmp/beatos/lib64/ 2>/dev/null || \
-  sudo cp /lib/x86_64-linux-gnu/ld-linux-x86-64.so.2 /tmp/beatos/lib64/
+# sudo cp /lib64/ld-linux-x86-64.so.2 /tmp/beatos/lib64/ 2>/dev/null || \
+#  sudo cp /lib/x86_64-linux-gnu/ld-linux-x86-64.so.2 /tmp/beatos/lib64/
 
 # sudo mkdir -p /tmp/beatos/var/jvm
 sudo mkdir -p /tmp/beatos/var/apps

@@ -34,7 +34,7 @@ public class pkg {
 	static boolean debug = false;
 
 	public static void help() {
-		System.out.println("Usage:\n\npkg unpack [package] [Options] -- Installs package from local file [package].boxpkg.");
+		System.out.println("Usage:\n\npkg unpack [package] [Options] -- Installs package from local file [package].bpk.");
 		System.out.println("pkg return [package] [Options] -- Removes package.\n");
 		System.out.println("pkg scalp [Options] --essential — Downloads and upgrades packages, as well as the repository. (--essential upgrades and replaces essential packages)");
 		System.out.println("pkg help -- Shows this screen.\n");
@@ -49,7 +49,7 @@ public class pkg {
 				.build();
 			
 			HttpRequest request = HttpRequest.newBuilder()
-				.uri(URI.create("https://repo.beatos.org/" + pkg + ".boxpkg"))
+				.uri(URI.create("https://repo.beatos.org/" + pkg + ".bpk"))
 				.header("User-Agent", "beat-pkg")
 				.header("Range", "bytes=0-64")
 				.build();
@@ -396,13 +396,13 @@ public class pkg {
 			System.out.println("Attempting to install local package \"" + pkg + "\"...");
 
 			try {
-				String extension = ".boxpkg";
+				String extension = ".bpk";
 
 				File file = new File(pkg);
 				BufferedReader reader = new BufferedReader(new FileReader(file));
 
 				if (!file.getName().endsWith(extension)) {
-					System.out.println("[X] Does not have .boxpkg extension!\nExiting...\n\n");
+					System.out.println("[X] Does not have .bpk extension!\nExiting...\n\n");
 					System.exit(0);
 				}
 				
@@ -688,7 +688,7 @@ public class pkg {
 					.followRedirects(HttpClient.Redirect.ALWAYS)
 					.build();
 
-				String downloadUrl = "https://repo.beatos.org/" + pkg + ".boxpkg";
+				String downloadUrl = "https://repo.beatos.org/" + pkg + ".bpk";
 
 				HttpRequest dlRequest = HttpRequest.newBuilder()
 					.uri(URI.create(downloadUrl))
@@ -710,7 +710,7 @@ public class pkg {
 				
 				System.out.println("[*] Downloading " + pkg + "...");
 
-				Path tmpPkg = Paths.get("/tmp", pkg + ".boxpkg");
+				Path tmpPkg = Paths.get("/tmp", pkg + ".bpk");
 				client.send(dlRequest, HttpResponse.BodyHandlers.ofFile(tmpPkg));
 
 				local = true;

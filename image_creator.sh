@@ -137,8 +137,14 @@ echo "Compiling package manager..."
 echo "> javac pkg.java"
 echo "> native-image --no-fallback --enable-http -march=x86-64-v2 --enable-https -O2 -o pkg pkg"
 
-javac pkg.java
-native-image --no-fallback --enable-http -march=x86-64-v2 --enable-https -O2 -o pkg pkg
+HASH=$(sha256sum pkg.java | cut -d' ' -f1)
+if [ ! -x pkg ] || [ "$HASH" != "$(cat .pkg-hash 2>/dev/null)" ]; then
+    javac pkg.java
+    native-image --no-fallback --enable-http -march=x86-64-v2 --enable-https -O2 -o pkg pkg
+    echo "$HASH" > .pkg-hash
+else
+    echo "pkg unchanged, skipping native-image"
+fi
 
 echo "Copying contents... [Essentials]"
 

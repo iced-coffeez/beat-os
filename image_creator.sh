@@ -134,8 +134,11 @@ echo "Creating directories..."
 sudo mkdir -p /tmp/beatos/{bin,dev,proc,sys,run,tmp,lib,etc,sbin,opt,usr,mnt,var}
 
 echo "Compiling package manager..."
-echo "> g++ -O2 -std=c++17 -static-libgcc -static-libstdc++ pkg.cpp -o pkg -lcrypto -lz"
-g++ -O2 -std=c++17 -static-libgcc -static-libstdc++ pkg.cpp -o pkg -lcrypto -lz
+echo "> javac pkg.java"
+echo "> native-image --no-fallback --enable-http -march=x86-64-v2 --enable-https -O2 -o pkg pkg"
+
+javac pkg.java
+native-image --no-fallback --enable-http -march=x86-64-v2 --enable-https -O2 -o pkg pkg
 
 echo "Copying contents... [Essentials]"
 
@@ -145,7 +148,7 @@ sudo cp initramfs.cpio /tmp/beatos/boot/initramfs-beatOS.cpio.gz
 sudo cp pkg /tmp/beatos/bin/pkg
 sudo chmod +x /tmp/beatos/bin/pkg
 sudo cp -a lib_include/. /tmp/beatos/
-sudo chmod +x /tmp/beatos/lib64/ld-linux-x86-64.so.2
+# sudo chmod +x /tmp/beatos/lib64/ld-linux-x86-64.so.2
 
 # echo "Copying contents... [2/2 Java]"
 

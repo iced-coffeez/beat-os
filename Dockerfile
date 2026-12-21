@@ -20,4 +20,7 @@ RUN apt-get update && apt-get install -y \
     libssl-dev \
     && rm -rf /var/lib/apt/lists/*
 
+RUN curl -sL https://github.com/graalvm/graalvm-ce-builds/releases/download/graal-25.6.5.1/graalvm-community-jdk-25i6-25.0.5.1_linux-x64_bin.tar.gz | tar xz -C /opt
+ENV PATH="/opt/graalvm-community-25.6.5.1+2.1/bin:$PATH"
+
 WORKDIR /beatos

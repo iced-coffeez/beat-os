@@ -68,7 +68,7 @@ find . | cpio -o -H newc | gzip > ../initramfs.cpio
 cd ..
 
 echo "Finding required size for image..."
-BOOT_SIZE=$(du -sb bzImage initramfs.cpio | awk '{sum+=$1} END {print sum}')
+BOOT_SIZE=$(du -sb bzImage-7.4 initramfs.cpio | awk '{sum+=$1} END {print sum}')
 TOTAL_SIZE=$BOOT_SIZE
 OVERHEAD=$((TOTAL_SIZE / 4))
 IMAGE_SIZE=$((TOTAL_SIZE + OVERHEAD + 536870912))
@@ -149,7 +149,7 @@ fi
 echo "Copying contents... [Essentials]"
 
 sudo mkdir -p /tmp/beatos/boot
-sudo cp bzImage /tmp/beatos/boot/vmlinuz-beatOS
+sudo cp bzImage-7.4 /tmp/beatos/boot/vmlinuz-beatOS
 sudo cp initramfs.cpio /tmp/beatos/boot/initramfs-beatOS.cpio.gz
 sudo cp pkg /tmp/beatos/bin/pkg
 sudo chmod +x /tmp/beatos/bin/pkg

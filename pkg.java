@@ -76,7 +76,7 @@ public class pkg {
 				install(pkg);
 			}
 		} catch (Exception e) {
-			System.out.println("[!] Servers unaccessable? Error: " + e.getMessage());
+			System.out.println("[!] Servers inaccessible? Error: " + e.getMessage());
 			return;
 		}
 	}
@@ -683,6 +683,23 @@ public class pkg {
 			
 		} else {
 			System.out.println("Attempting to install global package \"" + pkg + "\"...");
+			Path trusted = Paths.get("/etc/pkg/trusted");
+			try {
+				if (!Files.exists(trusted)) {
+					System.out.println("[X] No trust stores found!");
+					System.exit(0);
+				} else if (!Files.list(trusted).findAny().isPresent()) {
+					System.out.println("[X] No trust stores found!");
+					System.exit(0);
+				}
+			} catch (IOException e) {
+				System.out.println("Error Message: " + e.getMessage());
+				System.out.println("Failed to check trust stores");
+				System.exit(0);
+			}
+
+			// else, proceed
+
 			try {
 				HttpClient client = HttpClient.newBuilder()
 					.followRedirects(HttpClient.Redirect.ALWAYS)
@@ -741,6 +758,8 @@ public class pkg {
 				local = true;
 			} else if (arg.equals("--debug")) {
 				debug = true;
+			} else if (arg.equals("--essential")) {
+				System.out.println("[?] im gonna be honest with 'ya. --essential does nothing. well, it shows this message-but y'know. sorry. it's planned, though.");
 			} else if (command == null) {
 				command = arg;
 			} else if (packageName == null) {
@@ -750,6 +769,11 @@ public class pkg {
 
 		if (debug) {
 			System.out.println("Command: " + command + "\nPackage: " + packageName);
+		}
+
+		if (command == null) {
+			help();
+			System.exit(0);
 		}
 
 		switch (command) {

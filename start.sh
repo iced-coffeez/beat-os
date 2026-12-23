@@ -1,5 +1,5 @@
 #!/bin/bash
-# Boot beat!os in QEMU. Works on the Ubuntu PC (KVM) and the MacBook
+# Boot beat!os in QEMU. Should work on x86-64 and macOS
 # (x86 emulation, no KVM on Apple silicon).
 set -e
 cd "$(dirname "$0")"
@@ -20,4 +20,5 @@ exec qemu-system-x86_64 \
   $ACCEL \
   -netdev user,id=net0 \
   -device virtio-net-pci,netdev=net0 \
+  -device virtio-gpu-pci \
   "$@"

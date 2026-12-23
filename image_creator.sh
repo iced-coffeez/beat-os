@@ -156,6 +156,10 @@ sudo chmod +x /tmp/beatos/bin/pkg
 sudo cp -a lib_include/. /tmp/beatos/
 # sudo chmod +x /tmp/beatos/lib64/ld-linux-x86-64.so.2
 
+sudo mkdir -p /tmp/beatos/lib/modules
+sudo cp -a modules-7.4/lib/modules/. /tmp/beatos/lib/modules/ # kernel module stuff
+sudo rm -f /tmp/beatos/lib/modules/7.4.0/build
+
 # echo "Copying contents... [2/2 Java]"
 
 sudo mkdir -p /tmp/beatos/lib /tmp/beatos/lib64
@@ -235,10 +239,14 @@ if [ ! -f /etc/resolv.conf ]; then
 	echo "nameserver 1.1.1.1" > /etc/resolv.conf
 fi
 
+mount -t tmpfs tmpfs /lib/modules
 cp -a /bin /sbin /lib /lib64 /opt /etc /usr /mnt /var /tmp/lower_root
+umount /lib/modules
 mount -t tmpfs -o size=1024M tmpfs /tmp/overlay
 mkdir -p /tmp/overlay/upper /tmp/overlay/work
 mount -t overlay overlay -o lowerdir=/tmp/lower_root,upperdir=/tmp/overlay/upper,workdir=/tmp/overlay/work /mnt/root
+mkdir -p /mnt/root/lib/modules
+mount --bind /lib/modules /mnt/root/lib/modules
 
 mkdir -p /mnt/root/dev \
 	/mnt/root/proc \

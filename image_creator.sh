@@ -267,6 +267,11 @@ mount -t devtmpfs devtmpfs /mnt/root/dev
 mount -t tmpfs tmpfs /mnt/root/run
 mount -t tmpfs tmpfs /mnt/root/tmp
 
+for f in /sys/bus/pci/devices/*/modalias /sys/bus/virtio/devices/*/modalias; do
+    [ -e "$f" ] || continue
+    modprobe "$(cat "$f")" 2>/dev/null
+done
+
 echo "[*] Bringing up network devices..."
 IFACE=$(ip link | awk -F: '$0 !~ "lo|vir|wl|^[^0-9]"{print $2; getline}' | tr -d ' ' | head -1)
 

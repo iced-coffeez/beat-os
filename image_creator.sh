@@ -278,8 +278,11 @@ for iface in $(ls /sys/class/net/); do
     fi
 done
 
+mount -o remount,ro,errors=remount-ro /
+
 echo "beat!os (Installation Media)"
 chroot /mnt/root /bin/sh -c "exec setsid cttyhack /bin/sh"
+
 
 sync
 poweroff -f

@@ -221,6 +221,60 @@ public class pkg {
 			} catch(IOException e) {
 				System.out.println("[X] Failed to update .package_list: " + e.getMessage());
 			}
+
+			return;
+		}
+
+	public static boolean checkIfExists(String pkgPath) {
+		Path packageList = Paths.get("/etc/pkg/.package_list");
+		if (!Files.exists(packageList)) return false;
+
+		try {
+			List<String> lines = Files.readAllLines(packageList);
+
+			boolean skipBlock = false;
+			boolean insidePackage = false;
+			
+			for (String line : lines) {
+				String trimmed = line.trim();
+				if (trimmed.startsWith("package {")) {
+					insidePackage = true;
+					skipBlock = false;
+					continue;
+				}
+				if (insidePackage) {
+					if (trimmed.startsWith("pkg=") && trimmed.substring(4).equals(pkgPath)) {
+						skipBlock = true;
+					}
+
+					if (trimmed.equals("}")) {
+						insidePackage = false;
+						if (skipBlock) { // FOUND IT FINALLY AFTER.. uhh idk 2 seconds
+							return true;
+						}
+					}
+				} else {
+					// hamburger
+				}
+				/* if (insidePackage && trimmed.startsWith("pkg=") && trimmed.substring(4).equals(pkgPath)) {
+					skip = true;
+				} */
+			}
+
+
+
+			// newLines.removeIf(line -> line.trim().isEmpty());
+
+			// Files.write(packageList, newLines);
+			if (debug) {
+				System.out.println("[uh] yea i checked .package_list");
+			}
+			} catch(IOException e) {
+				System.out.println("[X] Failed to check .package_list: " + e.getMessage());
+				return false;
+			}
+
+			return false;
 		}
 
 	public static PublicKey loadPublicKey(Path path) throws Exception {
@@ -326,9 +380,19 @@ public class pkg {
 	public static void returnPkg(String pkg) {
 		Path pkgRoot = Paths.get("/etc/pkg", pkg);
 
+		if (!pkg.matches("^[A-Za-z0-9][A-Za-z0-9_-]*$")) {
+			System.out.println("[!HEY!] WHOA there buddy! I sure do hope you ain't tryna do somethin' STUPID, now arntcha?");
+			System.exit(1);
+		}
+
 		if (!Files.exists(pkgRoot)) {
 			System.out.println("[X] Package \"" + pkg + "\" is not installed.");
 			return;
+		}
+
+		if (!checkIfExists(pkg)) {
+			System.out.println("[!HEY!] WHOA there partner! Don't be trying to use `pkg return` as a convoluted rm -rf with root privileges!");
+			System.exit(1);
 		}
 
 		Path[] dirsToCheck = new Path[] {
@@ -448,10 +512,21 @@ public class pkg {
 				if (name == null || description == null || b64zip == null || signature == null) {
 					System.out.println("[X] \"" + pkg + "\" is corrupted! Contact the author of this file.");
 					reader.close();
-					System.exit(0);
+					System.exit(1);
 				}
 
 				reader.close();
+
+				// just make sure that no bad bois come in
+				if (name == null) {
+					System.out.println("[!HEY!] PACKAGE MAY BE MALICIOUS OR CORRUPTED! CHECK WITH PROVIDER!");
+					System.exit(1);
+				}
+
+				if (!name.matches("^[A-Za-z0-9][A-Za-z0-9_-]*$")) {
+					System.out.println("[!HEY!] THIS PACKAGE IS MALICIOUS! DELETE IMMEDIATELY!");
+					System.exit(1);
+				}
 
 				System.out.println("--Package info--\nName: " + name);
 				System.out.println("Description: " + description);
@@ -485,7 +560,7 @@ public class pkg {
 				} else {
 					System.out.println("[X] \"" + pkg + "\" is corrupted! Contact the author of this file.");
 					reader.close();
-					System.exit(0);
+					System.exit(1);
 				}
 
 				// Unzip Archive
@@ -502,7 +577,7 @@ public class pkg {
 						if (entry.isDirectory()) {
 							outFile2.mkdirs();
 						} else {
-							outFile.getParentFile().mkdirs();
+							outFile2.getParentFile().mkdirs();
 							try (FileOutputStream fos = new FileOutputStream(outFile2)) {
 								byte[] buffer = new byte[4096];
 								int len;
@@ -526,7 +601,7 @@ public class pkg {
 						System.out.println("[X] FILE MISSING: .packageInfo");
 					}
 
-					System.exit(0);
+					System.exit(1);
 				} else {
 					System.out.println("[*] Installing...");
 					try {
@@ -576,12 +651,12 @@ public class pkg {
 									    .waitFor();
 							} catch (IOException | InterruptedException e) {
 								System.out.println("[X] ERROR! "+ e.getMessage());
-								System.exit(0);
+								System.exit(1);
 							}
 							
 						} else {
 							System.out.println("[X] Package data incomplete/corrupted! Cannot install package! Returning...");
-							System.exit(0);
+							System.exit(1);
 						}
 
 						reader2.close();
@@ -657,7 +732,7 @@ public class pkg {
 						} catch (IOException e) {
 							System.out.println("Error Message: " + e.getMessage());
 							System.out.println("Failed to install package \"" + pkg + "\"");
-							System.exit(0);
+							System.exit(1);
 						}
 
 						System.out.println("[!] Package Installed!");
@@ -678,7 +753,7 @@ public class pkg {
 			} catch (IOException e) {
 				System.out.println("Error Message: " + e.getMessage());
 				System.out.println("Failed to install package \"" + pkg + "\"...");
-				System.exit(0);
+				System.exit(1);
 			}
 			
 		} else {
@@ -687,15 +762,15 @@ public class pkg {
 			try {
 				if (!Files.exists(trusted)) {
 					System.out.println("[X] No trust stores found!");
-					System.exit(0);
+					System.exit(1);
 				} else if (!Files.list(trusted).findAny().isPresent()) {
 					System.out.println("[X] No trust stores found!");
-					System.exit(0);
+					System.exit(1);
 				}
 			} catch (IOException e) {
 				System.out.println("Error Message: " + e.getMessage());
 				System.out.println("Failed to check trust stores");
-				System.exit(0);
+				System.exit(1);
 			}
 
 			// else, proceed

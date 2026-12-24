@@ -1,4 +1,5 @@
 #!/bin/sh
+stty sane
 
 echo "--EMERGENCY MODE--"
 

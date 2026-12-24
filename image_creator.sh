@@ -120,7 +120,7 @@ fi
 
 echo "Formatting image..."
 sudo mkfs.vfat -F32 "$EFI_DEV"
-sudo mkfs.ext4 -L "beatOS" "$ROOT_DEV" -O ^has_journal
+sudo mkfs.ext4 -L "beatOS-installer" "$ROOT_DEV" -O ^has_journal
 
 echo "Mounting at /tmp/beatos ..."
 sudo mkdir -p /tmp/beatos
@@ -185,7 +185,7 @@ sudo cp -r apps/. /tmp/beatos/var/apps
 # sudo cp -a apps/. /tmp/beatos/opt/apps
 
 cat <<'EOF' | sudo tee /tmp/beatos/etc/fstab >/dev/null
-LABEL=beatOS  /  ext4  defaults  0  1
+LABEL=beatOS-installer  /  ext4  defaults  0  1
 EOF
 
 cat <<'EOF' | sudo tee /tmp/beatos/etc/passwd >/dev/null
@@ -294,6 +294,9 @@ done
 mount -o remount,ro,errors=remount-ro /
 
 echo "beat!os (Installation Media)"
+
+stty sane
+
 chroot /mnt/root /bin/sh -c "exec setsid cttyhack /bin/sh"
 
 
@@ -331,6 +334,9 @@ if [ ! -f /etc/profile ]; then
 fi
 
 echo "beat!os (Live Disk)"
+
+stty sane
+
 setsid cttyhack /bin/sh
 sync
 poweroff -f
@@ -370,7 +376,7 @@ set timeout=5
 set default=0
 
 menuentry 'beat!os Installer' {
-    linux   /boot/vmlinuz-beatOS root=LABEL=beatOS rw console=ttyS0 console=tty1 panic=1
+    linux   /boot/vmlinuz-beatOS root=LABEL=beatOS-installer rw console=ttyS0 console=tty1 panic=1
     initrd  /boot/initramfs-beatOS.cpio.gz
 }
 EOF
@@ -381,14 +387,14 @@ set timeout=5
 set default=0
 
 menuentry 'beat!os Installer' {
-	linux /boot/vmlinuz-beatOS root=LABEL=beatOS rw console=tty1
+	linux /boot/vmlinuz-beatOS root=LABEL=beatOS-installer rw console=tty1
 	initrd /boot/initramfs-beatOS.cpio.gz
 }
 EOF
 
 cat <<'EOF' | sudo tee /tmp/beatos/boot/efi/boot/grub/grub.cfg >/dev/null
 
-search --label beatOS --set=root
+search --label beatOS-installer --set=root
 set prefix=($root)/boot/grub
 configfile /boot/grub/grub_UEFI.cfg
 

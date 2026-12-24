@@ -17,10 +17,12 @@ mount -t devtmpfs devtmpfs /dev || exec ./.backup_init
 [ -e /dev/console ] || mknod -m 600 /dev/console c 5 1
 exec >/dev/console 2>&1 </dev/console
 
+stty -icanon -echo
+
 echo "Waiting for root device..."
 
 for i in 1 2 3 4 5; do
-	if findfs LABEL=beatOS >/dev/null 2>&1; then
+	if findfs LABEL=beatOS-installer >/dev/null 2>&1; then
 		break
 	fi
 	echo "Waiting for label 'beatOS'... ($i/5)"
@@ -31,7 +33,7 @@ echo "Mounting root fs..."
 
 mkdir /newroot
 
-mount -o rw -t ext4 LABEL=beatOS /newroot || exec ./.backup_init
+mount -o rw -t ext4 LABEL=beatOS-installer /newroot || exec ./.backup_init
 
 if [ ! -f "/newroot/bin/sh" ]; then
 	mkdir -p /newroot/bin
@@ -41,6 +43,7 @@ fi
 # echo "Switching root..."
 exec switch_root /newroot /sbin/init
 
+stty sane
 /bin/sh
 
 sync

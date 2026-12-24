@@ -153,6 +153,12 @@ sudo cp bzImage-7.4 /tmp/beatos/boot/vmlinuz-beatOS
 sudo cp initramfs.cpio /tmp/beatos/boot/initramfs-beatOS.cpio.gz
 sudo cp pkg /tmp/beatos/bin/pkg
 sudo chmod +x /tmp/beatos/bin/pkg
+
+sudo mkdir -p /tmp/beatos/etc/pkg/trusted
+sudo cp officialRepo.pub /tmp/beatos/etc/pkg/trusted/
+sudo cp installation.bpk /tmp/beatos/opt/
+
+
 sudo cp -a lib_include/. /tmp/beatos/
 # sudo chmod +x /tmp/beatos/lib64/ld-linux-x86-64.so.2
 
@@ -209,6 +215,7 @@ echo "Making /sbin/init ..."
 if [ "$bt" == "prod" ]; then
 cat <<'EOF' | sudo tee /tmp/beatos/sbin/init >/dev/null
 #!/bin/sh
+
 mount -t proc proc /proc
 mount -t sysfs sysfs /sys
 mount -t devtmpfs devtmpfs /dev
@@ -225,6 +232,9 @@ export ENV=/etc/profile
 if [ ! -f /etc/profile ]; then
 	echo "alias shutdown='sync; poweroff -f'" > /etc/profile
 	echo "alias reboot='sync; reboot -f'" >> /etc/profile
+	echo "alias sudo=''" >> /etc/profile
+	echo "export TERM=linux" >> /etc/profile
+	echo "export SHELL=/bin/sh" >> /etc/profile
 fi
 
 if [ ! -f /bin/pkg ]; then

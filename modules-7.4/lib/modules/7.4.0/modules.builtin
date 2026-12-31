@@ -100,6 +100,7 @@ kernel/lib/bitrev.ko
 kernel/lib/linear_ranges.ko
 kernel/lib/xxhash.ko
 kernel/lib/zlib_inflate/zlib_inflate.ko
+kernel/lib/zlib_deflate/zlib_deflate.ko
 kernel/lib/lzo/lzo_compress.ko
 kernel/lib/lzo/lzo_decompress.ko
 kernel/lib/lz4/lz4_compress.ko
@@ -173,8 +174,15 @@ kernel/drivers/iommu/generic_pt/fmt/iommu_vtdss.ko
 kernel/drivers/iommu/generic_pt/fmt/iommu_x86_64.ko
 kernel/drivers/iommu/iova.ko
 kernel/drivers/gpu/buddy.ko
+kernel/drivers/gpu/drm/drm.ko
+kernel/drivers/gpu/drm/drm_panel.ko
 kernel/drivers/gpu/drm/drm_panel_orientation_quirks.ko
+kernel/drivers/gpu/drm/drm_shmem_helper.ko
+kernel/drivers/gpu/drm/drm_kms_helper.ko
 kernel/drivers/gpu/drm/drm_mipi_dsi.ko
+kernel/drivers/gpu/drm/clients/drm_client_lib.ko
+kernel/drivers/gpu/drm/sysfb/drm_sysfb_helper.ko
+kernel/drivers/gpu/drm/sysfb/simpledrm.ko
 kernel/drivers/connector/cn.ko
 kernel/drivers/base/firmware_loader/firmware_class.ko
 kernel/drivers/block/loop.ko
@@ -196,6 +204,8 @@ kernel/drivers/scsi/virtio_scsi.ko
 kernel/drivers/scsi/sd_mod.ko
 kernel/drivers/scsi/sr_mod.ko
 kernel/drivers/scsi/sg.ko
+kernel/drivers/nvme/host/nvme-core.ko
+kernel/drivers/nvme/host/nvme.ko
 kernel/drivers/ata/libata.ko
 kernel/drivers/ata/ahci.ko
 kernel/drivers/ata/libahci.ko
@@ -230,7 +240,6 @@ kernel/drivers/net/ethernet/intel/e1000e/e1000e.ko
 kernel/drivers/net/ethernet/litex/litex_liteeth.ko
 kernel/drivers/net/ethernet/marvell/sky2.ko
 kernel/drivers/net/ethernet/nvidia/forcedeth.ko
-kernel/drivers/net/ethernet/realtek/8139too.ko
 kernel/drivers/net/ethernet/realtek/r8169.ko
 kernel/drivers/net/net_failover.ko
 kernel/drivers/cdrom/cdrom.ko
@@ -249,6 +258,7 @@ kernel/drivers/usb/host/uhci-hcd.ko
 kernel/drivers/usb/host/xhci-hcd.ko
 kernel/drivers/usb/host/xhci-pci.ko
 kernel/drivers/usb/class/usblp.ko
+kernel/drivers/usb/storage/uas.ko
 kernel/drivers/usb/storage/usb-storage.ko
 kernel/drivers/input/serio/serio.ko
 kernel/drivers/input/serio/i8042.ko
@@ -282,6 +292,15 @@ kernel/drivers/cpufreq/cpufreq_userspace.ko
 kernel/drivers/cpufreq/cpufreq_ondemand.ko
 kernel/drivers/cpufreq/acpi-cpufreq.ko
 kernel/drivers/cpuidle/cpuidle-haltpoll.ko
+kernel/drivers/mmc/core/mmc_core.ko
+kernel/drivers/mmc/core/pwrseq_simple.ko
+kernel/drivers/mmc/core/pwrseq_emmc.ko
+kernel/drivers/mmc/core/mmc_block.ko
+kernel/drivers/mmc/host/sdhci.ko
+kernel/drivers/mmc/host/sdhci-uhs2.ko
+kernel/drivers/mmc/host/sdhci-pci.ko
+kernel/drivers/mmc/host/sdhci-acpi.ko
+kernel/drivers/mmc/host/cqhci.ko
 kernel/drivers/firmware/efi/capsule-loader.ko
 kernel/drivers/hid/hid.ko
 kernel/drivers/hid/hid-generic.ko

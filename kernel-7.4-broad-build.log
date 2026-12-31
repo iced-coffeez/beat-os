@@ -1,0 +1,671 @@
+  SYNC    include/config/auto.conf
+  DESCEND objtool
+  CC      net/netfilter/xt_TCPMSS.o
+  CC      net/netfilter/xt_conntrack.o
+  CC      net/netfilter/xt_policy.o
+  CC      net/netfilter/xt_state.o
+  CC [M]  net/netfilter/nf_log_syslog.o
+  CC [M]  net/netfilter/xt_mark.o
+  CC [M]  net/netfilter/xt_LOG.o
+  CC [M]  net/netfilter/xt_MASQUERADE.o
+  CC [M]  net/netfilter/xt_addrtype.o
+  CC      net/mac80211/main.o
+  CC      net/mac80211/status.o
+  CC      net/mac80211/driver-ops.o
+  CC      net/netlabel/netlabel_user.o
+  CC      net/rfkill/core.o
+  CC      net/mac80211/sta_info.o
+  CC      net/rfkill/input.o
+  CC      net/netlabel/netlabel_kapi.o
+  CC      net/9p/mod.o
+  CC      net/sysctl_net.o
+  AR      net/netfilter/built-in.a
+  CC      net/mac80211/wep.o
+  CC      net/netlabel/netlabel_domainhash.o
+  CC      net/9p/client.o
+  CC      net/9p/error.o
+  CC      net/rfkill/rfkill-gpio.o
+  CC      net/netlabel/netlabel_addrlist.o
+  AR      net/rfkill/built-in.a
+  CC      net/mac80211/aead_api.o
+  CC      net/9p/protocol.o
+  CC      net/mac80211/wpa.o
+  CC      net/9p/trans_common.o
+  CC      net/netlabel/netlabel_mgmt.o
+  CC      net/9p/trans_fd.o
+  CC      net/dns_resolver/dns_key.o
+  CC      net/9p/trans_virtio.o
+  CC      net/handshake/alert.o
+  CC      net/mac80211/scan.o
+  CC      net/dns_resolver/dns_query.o
+  CC      net/netlabel/netlabel_unlabeled.o
+  CC      net/mac80211/offchannel.o
+  CC [M]  net/bluetooth/af_bluetooth.o
+  CC      net/handshake/genl.o
+  CC      net/netlabel/netlabel_cipso_v4.o
+  AR      net/dns_resolver/built-in.a
+  CC      net/mac80211/ht.o
+  CC [M]  net/bluetooth/hci_core.o
+  AR      net/9p/built-in.a
+  CC      net/handshake/netlink.o
+  CC      net/netlabel/netlabel_calipso.o
+  CC      net/mac80211/agg-tx.o
+  CC      net/mac80211/agg-rx.o
+  CC [M]  net/qrtr/af_qrtr.o
+  CC [M]  net/qrtr/ns.o
+  CC      net/handshake/request.o
+  CC      net/mac80211/vht.o
+  AR      net/netlabel/built-in.a
+  CC [M]  net/bluetooth/hci_conn.o
+  CC      net/mac80211/he.o
+  CC      net/handshake/tlshd.o
+  CC [M]  net/bluetooth/hci_event.o
+  CC      net/mac80211/s1g.o
+  CC [M]  net/qrtr/mhi.o
+  CC      net/handshake/trace.o
+  CC [M]  net/bluetooth/mgmt.o
+  LD [M]  net/qrtr/qrtr.o
+  CC [M]  net/bluetooth/hci_sock.o
+  CC [M]  net/bluetooth/hci_sysfs.o
+  CC      net/mac80211/ibss.o
+  LD [M]  net/qrtr/qrtr-mhi.o
+  CC [M]  net/bluetooth/l2cap_core.o
+  CC [M]  net/bluetooth/l2cap_sock.o
+  AR      net/handshake/built-in.a
+  CC      net/mac80211/iface.o
+  CC [M]  net/bluetooth/smp.o
+  CC      net/mac80211/link.o
+  CC [M]  net/bluetooth/lib.o
+  CC      net/mac80211/rate.o
+  CC      net/mac80211/tkip.o
+  CC      net/mac80211/aes_cmac.o
+  CC [M]  net/bluetooth/ecdh_helper.o
+  CC      net/mac80211/aes_gmac.o
+  CC [M]  net/bluetooth/mgmt_util.o
+  CC [M]  net/bluetooth/mgmt_config.o
+  CC      net/mac80211/fils_aead.o
+  CC [M]  net/bluetooth/hci_codec.o
+  CC [M]  net/bluetooth/eir.o
+  CC      net/mac80211/cfg.o
+  CC      net/mac80211/ethtool.o
+  CC      net/mac80211/rx.o
+  CC [M]  net/bluetooth/hci_sync.o
+  CC [M]  net/bluetooth/hci_drv.o
+  CC [M]  net/bluetooth/hci_h4.o
+  CC      net/mac80211/spectmgmt.o
+  CC      net/mac80211/tx.o
+  CC [M]  net/bluetooth/coredump.o
+  CC      net/mac80211/key.o
+  CC [M]  net/bluetooth/sco.o
+  CC [M]  net/bluetooth/iso.o
+  CC      net/mac80211/util.o
+  CC      net/mac80211/parse.o
+  CC [M]  net/bluetooth/hci_debugfs.o
+  CC      net/mac80211/wme.o
+  CC      net/mac80211/chan.o
+  CC      net/mac80211/ap.o
+  CC      net/mac80211/trace.o
+  CC      net/mac80211/mlme.o
+  CC      net/mac80211/tdls.o
+  CC      net/mac80211/ocb.o
+  CC      net/mac80211/airtime.o
+  CC      net/mac80211/eht.o
+  CC      net/mac80211/uhr.o
+  LD [M]  net/bluetooth/bluetooth.o
+  CC      net/mac80211/nan.o
+  CC      net/mac80211/led.o
+  CC      net/mac80211/pm.o
+  CC      net/mac80211/rc80211_minstrel_ht.o
+  CC      net/mac80211/wbrf.o
+  AR      net/mac80211/tests/built-in.a
+  AR      net/mac80211/built-in.a
+  AR      net/built-in.a
+  AR      built-in.a
+  AR      built-in-fixup.a
+  COPY    vmlinux.a
+  LD      vmlinux.o
+  MODPOST Module.symvers
+  CC      .vmlinux.export.o
+  CC [M]  fs/configfs/configfs.mod.o
+  CC [M]  .module-common.o
+  CC [M]  fs/efivarfs/efivarfs.mod.o
+  CC [M]  crypto/kpp.mod.o
+  CC [M]  crypto/ecc.mod.o
+  CC [M]  crypto/ecdh_generic.mod.o
+  CC [M]  drivers/bus/mhi/host/mhi.mod.o
+  CC [M]  drivers/soc/qcom/qmi_helpers.mod.o
+  CC [M]  drivers/virtio/virtio_dma_buf.mod.o
+  CC [M]  drivers/gpu/drm/display/drm_display_helper.mod.o
+  CC [M]  drivers/gpu/drm/tiny/bochs.mod.o
+  CC [M]  drivers/gpu/drm/drm_panel_backlight_quirks.mod.o
+  CC [M]  drivers/gpu/drm/drm_exec.mod.o
+  CC [M]  drivers/gpu/drm/drm_gpuvm.mod.o
+  CC [M]  drivers/gpu/drm/drm_gpusvm_helper.mod.o
+  CC [M]  drivers/gpu/drm/drm_buddy.mod.o
+  CC [M]  drivers/gpu/drm/drm_suballoc_helper.mod.o
+  CC [M]  drivers/gpu/drm/drm_vram_helper.mod.o
+  CC [M]  drivers/gpu/drm/drm_ttm_helper.mod.o
+  CC [M]  drivers/gpu/drm/ttm/ttm.mod.o
+  CC [M]  drivers/gpu/drm/scheduler/gpu-sched.mod.o
+  CC [M]  drivers/gpu/drm/radeon/radeon.mod.o
+  CC [M]  drivers/gpu/drm/amd/amdgpu/amdgpu.mod.o
+  CC [M]  drivers/gpu/drm/amd/amdxcp/amdxcp.mod.o
+  CC [M]  drivers/gpu/drm/i915/i915.mod.o
+  CC [M]  drivers/gpu/drm/xe/xe.mod.o
+  CC [M]  drivers/gpu/drm/vmwgfx/vmwgfx.mod.o
+  CC [M]  drivers/gpu/drm/nouveau/ch7006.mod.o
+  CC [M]  drivers/gpu/drm/nouveau/sil164.mod.o
+  CC [M]  drivers/gpu/drm/nouveau/nouveau.mod.o
+  CC [M]  drivers/gpu/drm/udl/udl.mod.o
+  CC [M]  drivers/gpu/drm/qxl/qxl.mod.o
+  CC [M]  drivers/gpu/drm/virtio/virtio-gpu.mod.o
+  CC [M]  drivers/gpu/drm/vboxvideo/vboxvideo.mod.o
+  CC [M]  drivers/misc/tc9564-pci.mod.o
+  CC [M]  drivers/net/phy/ax88796b.mod.o
+  CC [M]  drivers/net/ethernet/amd/pcnet32.mod.o
+  CC [M]  drivers/net/ethernet/aquantia/atlantic/atlantic.mod.o
+  CC [M]  drivers/net/ethernet/atheros/atl1c/atl1c.mod.o
+  CC [M]  drivers/net/ethernet/atheros/alx/alx.mod.o
+  CC [M]  drivers/net/ethernet/broadcom/bnx2.mod.o
+  CC [M]  drivers/net/ethernet/intel/libie/libie.mod.o
+  CC [M]  drivers/net/ethernet/intel/libie/libie_adminq.mod.o
+  CC [M]  drivers/net/ethernet/intel/libie/libie_fwlog.mod.o
+  CC [M]  drivers/net/ethernet/intel/libeth/libeth.mod.o
+  CC [M]  drivers/net/ethernet/intel/libeth/libeth_xdp.mod.o
+  CC [M]  drivers/net/ethernet/intel/igb/igb.mod.o
+  CC [M]  drivers/net/ethernet/intel/igc/igc.mod.o
+  CC [M]  drivers/net/ethernet/intel/ixgbe/ixgbe.mod.o
+  CC [M]  drivers/net/ethernet/intel/i40e/i40e.mod.o
+  CC [M]  drivers/net/ethernet/intel/ice/ice.mod.o
+  CC [M]  drivers/net/ethernet/realtek/8139cp.mod.o
+  CC [M]  drivers/net/ethernet/realtek/8139too.mod.o
+  CC [M]  drivers/net/wireless/ath/ath9k/ath9k.mod.o
+  CC [M]  drivers/net/wireless/ath/ath9k/ath9k_hw.mod.o
+  CC [M]  drivers/net/wireless/ath/ath9k/ath9k_common.mod.o
+  CC [M]  drivers/net/wireless/ath/ath9k/ath9k_htc.mod.o
+  CC [M]  drivers/net/wireless/ath/ath10k/ath10k_core.mod.o
+  CC [M]  drivers/net/wireless/ath/ath10k/ath10k_pci.mod.o
+  CC [M]  drivers/net/wireless/ath/ath10k/ath10k_sdio.mod.o
+  CC [M]  drivers/net/wireless/ath/ath10k/ath10k_usb.mod.o
+  CC [M]  drivers/net/wireless/ath/ath11k/ath11k.mod.o
+  CC [M]  drivers/net/wireless/ath/ath11k/ath11k_pci.mod.o
+  CC [M]  drivers/net/wireless/ath/ath12k/ath12k.mod.o
+  CC [M]  drivers/net/wireless/ath/ath12k/wifi7/ath12k_wifi7.mod.o
+  CC [M]  drivers/net/wireless/ath/ath.mod.o
+  CC [M]  drivers/net/wireless/broadcom/brcm80211/brcmutil/brcmutil.mod.o
+  CC [M]  drivers/net/wireless/broadcom/brcm80211/brcmfmac/brcmfmac.mod.o
+  CC [M]  drivers/net/wireless/broadcom/brcm80211/brcmfmac/wcc/brcmfmac-wcc.mod.o
+  CC [M]  drivers/net/wireless/broadcom/brcm80211/brcmfmac/cyw/brcmfmac-cyw.mod.o
+  CC [M]  drivers/net/wireless/broadcom/brcm80211/brcmfmac/bca/brcmfmac-bca.mod.o
+  CC [M]  drivers/net/wireless/intel/iwlwifi/iwlwifi.mod.o
+  CC [M]  drivers/net/wireless/intel/iwlwifi/mvm/iwlmvm.mod.o
+  CC [M]  drivers/net/wireless/intel/iwlwifi/mld/iwlmld.mod.o
+  CC [M]  drivers/net/wireless/mediatek/mt7601u/mt7601u.mod.o
+  CC [M]  drivers/net/wireless/mediatek/mt76/mt76.mod.o
+  CC [M]  drivers/net/wireless/mediatek/mt76/mt76-usb.mod.o
+  CC [M]  drivers/net/wireless/mediatek/mt76/mt76-sdio.mod.o
+  CC [M]  drivers/net/wireless/mediatek/mt76/mt76-connac-lib.mod.o
+  CC [M]  drivers/net/wireless/mediatek/mt76/mt792x-lib.mod.o
+  CC [M]  drivers/net/wireless/mediatek/mt76/mt792x-usb.mod.o
+  CC [M]  drivers/net/wireless/mediatek/mt76/mt7615/mt7615-common.mod.o
+  CC [M]  drivers/net/wireless/mediatek/mt76/mt7615/mt7615e.mod.o
+  CC [M]  drivers/net/wireless/mediatek/mt76/mt7921/mt7921-common.mod.o
+  CC [M]  drivers/net/wireless/mediatek/mt76/mt7921/mt7921e.mod.o
+  CC [M]  drivers/net/wireless/mediatek/mt76/mt7921/mt7921s.mod.o
+  CC [M]  drivers/net/wireless/mediatek/mt76/mt7921/mt7921u.mod.o
+  CC [M]  drivers/net/wireless/mediatek/mt76/mt7925/mt7925-common.mod.o
+  CC [M]  drivers/net/wireless/mediatek/mt76/mt7925/mt7925e.mod.o
+  CC [M]  drivers/net/wireless/mediatek/mt76/mt7925/mt7925u.mod.o
+  CC [M]  drivers/net/wireless/realtek/rtl8xxxu/rtl8xxxu.mod.o
+  CC [M]  drivers/net/wireless/realtek/rtw88/rtw88_core.mod.o
+  CC [M]  drivers/net/wireless/realtek/rtw88/rtw88_8822b.mod.o
+  CC [M]  drivers/net/wireless/realtek/rtw88/rtw88_8822be.mod.o
+  CC [M]  drivers/net/wireless/realtek/rtw88/rtw88_8822bs.mod.o
+  CC [M]  drivers/net/wireless/realtek/rtw88/rtw88_8822bu.mod.o
+  CC [M]  drivers/net/wireless/realtek/rtw88/rtw88_8822c.mod.o
+  CC [M]  drivers/net/wireless/realtek/rtw88/rtw88_8822ce.mod.o
+  CC [M]  drivers/net/wireless/realtek/rtw88/rtw88_8822cs.mod.o
+  CC [M]  drivers/net/wireless/realtek/rtw88/rtw88_8822cu.mod.o
+  CC [M]  drivers/net/wireless/realtek/rtw88/rtw88_8723x.mod.o
+  CC [M]  drivers/net/wireless/realtek/rtw88/rtw88_8703b.mod.o
+  CC [M]  drivers/net/wireless/realtek/rtw88/rtw88_8723cs.mod.o
+  CC [M]  drivers/net/wireless/realtek/rtw88/rtw88_8723b.mod.o
+  CC [M]  drivers/net/wireless/realtek/rtw88/rtw88_8723bs.mod.o
+  CC [M]  drivers/net/wireless/realtek/rtw88/rtw88_8723d.mod.o
+  UPD     include/generated/utsversion.h
+  CC [M]  drivers/net/wireless/realtek/rtw88/rtw88_8723de.mod.o
+  CC      init/version-timestamp.o
+  CC [M]  drivers/net/wireless/realtek/rtw88/rtw88_8723ds.mod.o
+  CC [M]  drivers/net/wireless/realtek/rtw88/rtw88_8723du.mod.o
+  CC [M]  drivers/net/wireless/realtek/rtw88/rtw88_8821c.mod.o
+  CC [M]  drivers/net/wireless/realtek/rtw88/rtw88_8821ce.mod.o
+  CC [M]  drivers/net/wireless/realtek/rtw88/rtw88_8821cs.mod.o
+  CC [M]  drivers/net/wireless/realtek/rtw88/rtw88_8821cu.mod.o
+  CC [M]  drivers/net/wireless/realtek/rtw88/rtw88_88xxa.mod.o
+  CC [M]  drivers/net/wireless/realtek/rtw88/rtw88_8821a.mod.o
+  CC [M]  drivers/net/wireless/realtek/rtw88/rtw88_8812a.mod.o
+  CC [M]  drivers/net/wireless/realtek/rtw88/rtw88_8821au.mod.o
+  CC [M]  drivers/net/wireless/realtek/rtw88/rtw88_8812au.mod.o
+  CC [M]  drivers/net/wireless/realtek/rtw88/rtw88_8814a.mod.o
+  CC [M]  drivers/net/wireless/realtek/rtw88/rtw88_8814ae.mod.o
+  CC [M]  drivers/net/wireless/realtek/rtw88/rtw88_8814au.mod.o
+  CC [M]  drivers/net/wireless/realtek/rtw88/rtw88_pci.mod.o
+  KSYMS   .tmp_vmlinux0.kallsyms.S
+  AS      .tmp_vmlinux0.kallsyms.o
+  LD      .tmp_vmlinux1
+  CC [M]  drivers/net/wireless/realtek/rtw88/rtw88_sdio.mod.o
+  CC [M]  drivers/net/wireless/realtek/rtw88/rtw88_usb.mod.o
+  CC [M]  drivers/net/wireless/realtek/rtw89/rtw89_core.mod.o
+  CC [M]  drivers/net/wireless/realtek/rtw89/rtw89_8851b.mod.o
+  CC [M]  drivers/net/wireless/realtek/rtw89/rtw89_8851be.mod.o
+  CC [M]  drivers/net/wireless/realtek/rtw89/rtw89_8851bu.mod.o
+  CC [M]  drivers/net/wireless/realtek/rtw89/rtw89_8852a.mod.o
+  CC [M]  drivers/net/wireless/realtek/rtw89/rtw89_8852ae.mod.o
+  CC [M]  drivers/net/wireless/realtek/rtw89/rtw89_8852au.mod.o
+  CC [M]  drivers/net/wireless/realtek/rtw89/rtw89_8852b_common.mod.o
+  CC [M]  drivers/net/wireless/realtek/rtw89/rtw89_8852b.mod.o
+  CC [M]  drivers/net/wireless/realtek/rtw89/rtw89_8852be.mod.o
+  CC [M]  drivers/net/wireless/realtek/rtw89/rtw89_8852bu.mod.o
+  CC [M]  drivers/net/wireless/realtek/rtw89/rtw89_8852bt.mod.o
+  CC [M]  drivers/net/wireless/realtek/rtw89/rtw89_8852bte.mod.o
+  CC [M]  drivers/net/wireless/realtek/rtw89/rtw89_8852c.mod.o
+  CC [M]  drivers/net/wireless/realtek/rtw89/rtw89_8852ce.mod.o
+  CC [M]  drivers/net/wireless/realtek/rtw89/rtw89_8852cu.mod.o
+  CC [M]  drivers/net/wireless/realtek/rtw89/rtw89_8922a.mod.o
+  CC [M]  drivers/net/wireless/realtek/rtw89/rtw89_8922ae.mod.o
+  CC [M]  drivers/net/wireless/realtek/rtw89/rtw89_8922au.mod.o
+  CC [M]  drivers/net/wireless/realtek/rtw89/rtw89_8922d.mod.o
+  CC [M]  drivers/net/wireless/realtek/rtw89/rtw89_8922de.mod.o
+  CC [M]  drivers/net/wireless/realtek/rtw89/rtw89_pci.mod.o
+  CC [M]  drivers/net/wireless/realtek/rtw89/rtw89_usb.mod.o
+  CC [M]  drivers/net/usb/r8152.mod.o
+  CC [M]  drivers/net/usb/asix.mod.o
+  CC [M]  drivers/net/usb/ax88179_178a.mod.o
+  CC [M]  drivers/net/usb/cdc_ether.mod.o
+  CC [M]  drivers/net/usb/net1080.mod.o
+  CC [M]  drivers/net/usb/rndis_host.mod.o
+  CC [M]  drivers/net/usb/cdc_subset.mod.o
+  CC [M]  drivers/net/usb/zaurus.mod.o
+  CC [M]  drivers/net/usb/usbnet.mod.o
+  CC [M]  drivers/net/usb/cdc_ncm.mod.o
+  CC [M]  drivers/net/usb/r8153_ecm.mod.o
+  CC [M]  drivers/net/mdio.mod.o
+  CC [M]  drivers/net/vmxnet3/vmxnet3.mod.o
+  KSYMS   .tmp_vmlinux1.kallsyms.S
+  CC [M]  drivers/usb/class/cdc-acm.mod.o
+  CC [M]  drivers/usb/serial/usbserial.mod.o
+  CC [M]  drivers/usb/serial/ch341.mod.o
+  CC [M]  drivers/usb/serial/cp210x.mod.o
+  CC [M]  drivers/usb/serial/ftdi_sio.mod.o
+  CC [M]  drivers/usb/serial/pl2303.mod.o
+  CC [M]  drivers/input/joystick/xpad.mod.o
+  CC [M]  drivers/i2c/algos/i2c-algo-bit.mod.o
+  CC [M]  drivers/i2c/i2c-mux.mod.o
+  CC [M]  drivers/media/common/videobuf2/videobuf2-common.mod.o
+  CC [M]  drivers/media/common/videobuf2/videobuf2-memops.mod.o
+  CC [M]  drivers/media/common/videobuf2/videobuf2-v4l2.mod.o
+  CC [M]  drivers/media/common/videobuf2/videobuf2-vmalloc.mod.o
+  CC [M]  drivers/media/common/uvc.mod.o
+  CC [M]  drivers/media/usb/uvc/uvcvideo.mod.o
+  CC [M]  drivers/media/mc/mc.mod.o
+  CC [M]  drivers/media/v4l2-core/v4l2-async.mod.o
+  CC [M]  drivers/media/v4l2-core/v4l2-fwnode.mod.o
+  CC [M]  drivers/media/v4l2-core/v4l2-dv-timings.mod.o
+  CC [M]  drivers/media/v4l2-core/videodev.mod.o
+  CC [M]  drivers/media/cec/core/cec.mod.o
+  CC [M]  drivers/thermal/intel/x86_pkg_temp_thermal.mod.o
+  CC [M]  drivers/hid/hid-multitouch.mod.o
+  CC [M]  drivers/hid/i2c-hid/i2c-hid.mod.o
+  CC [M]  drivers/hid/i2c-hid/i2c-hid-acpi.mod.o
+  CC [M]  drivers/hid/i2c-hid/i2c-hid-acpi-prp0001.mod.o
+  CC [M]  drivers/platform/x86/mxm-wmi.mod.o
+  CC [M]  drivers/bluetooth/hci_uart.mod.o
+  CC [M]  drivers/bluetooth/btusb.mod.o
+  CC [M]  drivers/bluetooth/btintel.mod.o
+  CC [M]  drivers/bluetooth/btbcm.mod.o
+  CC [M]  drivers/bluetooth/btrtl.mod.o
+  CC [M]  sound/core/seq/snd-seq-midi.mod.o
+  CC [M]  sound/core/seq/snd-seq-midi-event.mod.o
+  CC [M]  sound/core/snd-ctl-led.mod.o
+  CC [M]  sound/core/snd-rawmidi.mod.o
+  CC [M]  sound/usb/snd-usb-audio.mod.o
+  AS      .tmp_vmlinux1.kallsyms.o
+  CC [M]  sound/usb/snd-usbmidi-lib.mod.o
+  CC [M]  sound/hda/codecs/cirrus/snd-hda-codec-cs420x.mod.o
+  CC [M]  sound/hda/codecs/cirrus/snd-hda-codec-cs421x.mod.o
+  CC [M]  sound/hda/codecs/hdmi/snd-hda-codec-hdmi.mod.o
+  CC [M]  sound/hda/codecs/hdmi/snd-hda-codec-simplehdmi.mod.o
+  CC [M]  sound/hda/codecs/hdmi/snd-hda-codec-intelhdmi.mod.o
+  CC [M]  sound/hda/codecs/hdmi/snd-hda-codec-atihdmi.mod.o
+  CC [M]  sound/hda/codecs/hdmi/snd-hda-codec-nvhdmi.mod.o
+  CC [M]  sound/hda/codecs/hdmi/snd-hda-codec-nvhdmi-mcp.mod.o
+  CC [M]  sound/hda/codecs/hdmi/snd-hda-codec-tegrahdmi.mod.o
+  CC [M]  sound/hda/codecs/realtek/snd-hda-codec-realtek-lib.mod.o
+  CC [M]  sound/hda/codecs/realtek/snd-hda-codec-alc260.mod.o
+  CC [M]  sound/hda/codecs/realtek/snd-hda-codec-alc262.mod.o
+  CC [M]  sound/hda/codecs/realtek/snd-hda-codec-alc268.mod.o
+  CC [M]  sound/hda/codecs/realtek/snd-hda-codec-alc269.mod.o
+  CC [M]  sound/hda/codecs/realtek/snd-hda-codec-alc662.mod.o
+  CC [M]  sound/hda/codecs/realtek/snd-hda-codec-alc680.mod.o
+  CC [M]  sound/hda/codecs/realtek/snd-hda-codec-alc861.mod.o
+  CC [M]  sound/hda/codecs/realtek/snd-hda-codec-alc861vd.mod.o
+  CC [M]  sound/hda/codecs/realtek/snd-hda-codec-alc880.mod.o
+  CC [M]  sound/hda/codecs/realtek/snd-hda-codec-alc882.mod.o
+  CC [M]  sound/hda/codecs/side-codecs/snd-hda-scodec-component.mod.o
+  CC [M]  sound/hda/codecs/snd-hda-codec-generic.mod.o
+  CC [M]  sound/hda/codecs/snd-hda-codec-conexant.mod.o
+  CC [M]  sound/hda/codecs/snd-hda-codec-idt.mod.o
+  LD      .tmp_vmlinux2
+  CC [M]  sound/hda/codecs/snd-hda-codec-via.mod.o
+  CC [M]  net/netfilter/nf_log_syslog.mod.o
+  CC [M]  net/netfilter/xt_mark.mod.o
+  CC [M]  net/netfilter/xt_LOG.mod.o
+  CC [M]  net/netfilter/xt_MASQUERADE.mod.o
+  CC [M]  net/netfilter/xt_addrtype.mod.o
+  CC [M]  net/ipv4/netfilter/nf_reject_ipv4.mod.o
+  CC [M]  net/ipv4/tcp_bic.mod.o
+  CC [M]  net/ipv4/tcp_westwood.mod.o
+  CC [M]  net/ipv4/tcp_htcp.mod.o
+  CC [M]  net/ipv6/netfilter/nf_reject_ipv6.mod.o
+  CC [M]  net/bluetooth/bluetooth.mod.o
+  CC [M]  net/qrtr/qrtr.mod.o
+  CC [M]  net/qrtr/qrtr-mhi.mod.o
+  LD [M]  fs/configfs/configfs.ko
+  LD [M]  fs/efivarfs/efivarfs.ko
+  LD [M]  crypto/kpp.ko
+  LD [M]  crypto/ecc.ko
+  LD [M]  crypto/ecdh_generic.ko
+  LD [M]  drivers/bus/mhi/host/mhi.ko
+  LD [M]  drivers/soc/qcom/qmi_helpers.ko
+  LD [M]  drivers/virtio/virtio_dma_buf.ko
+  LD [M]  drivers/gpu/drm/display/drm_display_helper.ko
+  LD [M]  drivers/gpu/drm/tiny/bochs.ko
+  LD [M]  drivers/gpu/drm/drm_panel_backlight_quirks.ko
+  LD [M]  drivers/gpu/drm/drm_exec.ko
+  LD [M]  drivers/gpu/drm/drm_gpuvm.ko
+  LD [M]  drivers/gpu/drm/drm_gpusvm_helper.ko
+  LD [M]  drivers/gpu/drm/drm_buddy.ko
+  LD [M]  drivers/gpu/drm/drm_suballoc_helper.ko
+  LD [M]  drivers/gpu/drm/drm_vram_helper.ko
+  LD [M]  drivers/gpu/drm/drm_ttm_helper.ko
+  LD [M]  drivers/gpu/drm/ttm/ttm.ko
+  LD [M]  drivers/gpu/drm/scheduler/gpu-sched.ko
+  LD [M]  drivers/gpu/drm/radeon/radeon.ko
+  LD [M]  drivers/gpu/drm/amd/amdgpu/amdgpu.ko
+  LD [M]  drivers/gpu/drm/amd/amdxcp/amdxcp.ko
+  LD [M]  drivers/gpu/drm/i915/i915.ko
+  LD [M]  drivers/gpu/drm/xe/xe.ko
+  LD [M]  drivers/gpu/drm/vmwgfx/vmwgfx.ko
+  LD [M]  drivers/gpu/drm/nouveau/ch7006.ko
+  LD [M]  drivers/gpu/drm/nouveau/sil164.ko
+  LD [M]  drivers/gpu/drm/nouveau/nouveau.ko
+  LD [M]  drivers/gpu/drm/udl/udl.ko
+  LD [M]  drivers/gpu/drm/qxl/qxl.ko
+  LD [M]  drivers/gpu/drm/virtio/virtio-gpu.ko
+  LD [M]  drivers/gpu/drm/vboxvideo/vboxvideo.ko
+  LD [M]  drivers/misc/tc9564-pci.ko
+  LD [M]  drivers/net/phy/ax88796b.ko
+  LD [M]  drivers/net/ethernet/amd/pcnet32.ko
+  LD [M]  drivers/net/ethernet/aquantia/atlantic/atlantic.ko
+  LD [M]  drivers/net/ethernet/atheros/atl1c/atl1c.ko
+  LD [M]  drivers/net/ethernet/atheros/alx/alx.ko
+  LD [M]  drivers/net/ethernet/broadcom/bnx2.ko
+  LD [M]  drivers/net/ethernet/intel/libie/libie.ko
+  LD [M]  drivers/net/ethernet/intel/libie/libie_adminq.ko
+  LD [M]  drivers/net/ethernet/intel/libie/libie_fwlog.ko
+  LD [M]  drivers/net/ethernet/intel/libeth/libeth.ko
+  LD [M]  drivers/net/ethernet/intel/libeth/libeth_xdp.ko
+  LD [M]  drivers/net/ethernet/intel/igb/igb.ko
+  LD [M]  drivers/net/ethernet/intel/igc/igc.ko
+  LD [M]  drivers/net/ethernet/intel/ixgbe/ixgbe.ko
+  LD [M]  drivers/net/ethernet/intel/i40e/i40e.ko
+  LD [M]  drivers/net/ethernet/intel/ice/ice.ko
+  LD [M]  drivers/net/ethernet/realtek/8139cp.ko
+  LD [M]  drivers/net/ethernet/realtek/8139too.ko
+  LD [M]  drivers/net/wireless/ath/ath9k/ath9k_hw.ko
+  LD [M]  drivers/net/wireless/ath/ath9k/ath9k_common.ko
+  LD [M]  drivers/net/wireless/ath/ath9k/ath9k.ko
+  LD [M]  drivers/net/wireless/ath/ath9k/ath9k_htc.ko
+  LD [M]  drivers/net/wireless/ath/ath10k/ath10k_core.ko
+  LD [M]  drivers/net/wireless/ath/ath10k/ath10k_sdio.ko
+  LD [M]  drivers/net/wireless/ath/ath10k/ath10k_pci.ko
+  LD [M]  drivers/net/wireless/ath/ath10k/ath10k_usb.ko
+  LD [M]  drivers/net/wireless/ath/ath11k/ath11k.ko
+  LD [M]  drivers/net/wireless/ath/ath12k/ath12k.ko
+  LD [M]  drivers/net/wireless/ath/ath11k/ath11k_pci.ko
+  LD [M]  drivers/net/wireless/ath/ath12k/wifi7/ath12k_wifi7.ko
+  LD [M]  drivers/net/wireless/ath/ath.ko
+  LD [M]  drivers/net/wireless/broadcom/brcm80211/brcmutil/brcmutil.ko
+  LD [M]  drivers/net/wireless/broadcom/brcm80211/brcmfmac/brcmfmac.ko
+  LD [M]  drivers/net/wireless/broadcom/brcm80211/brcmfmac/wcc/brcmfmac-wcc.ko
+  LD [M]  drivers/net/wireless/broadcom/brcm80211/brcmfmac/cyw/brcmfmac-cyw.ko
+  LD [M]  drivers/net/wireless/broadcom/brcm80211/brcmfmac/bca/brcmfmac-bca.ko
+  LD [M]  drivers/net/wireless/intel/iwlwifi/iwlwifi.ko
+  LD [M]  drivers/net/wireless/intel/iwlwifi/mvm/iwlmvm.ko
+  LD [M]  drivers/net/wireless/intel/iwlwifi/mld/iwlmld.ko
+  LD [M]  drivers/net/wireless/mediatek/mt7601u/mt7601u.ko
+  LD [M]  drivers/net/wireless/mediatek/mt76/mt76.ko
+  LD [M]  drivers/net/wireless/mediatek/mt76/mt76-usb.ko
+  LD [M]  drivers/net/wireless/mediatek/mt76/mt76-sdio.ko
+  LD [M]  drivers/net/wireless/mediatek/mt76/mt76-connac-lib.ko
+  LD [M]  drivers/net/wireless/mediatek/mt76/mt792x-lib.ko
+  LD [M]  drivers/net/wireless/mediatek/mt76/mt792x-usb.ko
+  LD [M]  drivers/net/wireless/mediatek/mt76/mt7615/mt7615-common.ko
+  LD [M]  drivers/net/wireless/mediatek/mt76/mt7615/mt7615e.ko
+  LD [M]  drivers/net/wireless/mediatek/mt76/mt7921/mt7921-common.ko
+  LD [M]  drivers/net/wireless/mediatek/mt76/mt7921/mt7921e.ko
+  LD [M]  drivers/net/wireless/mediatek/mt76/mt7921/mt7921s.ko
+  LD [M]  drivers/net/wireless/mediatek/mt76/mt7921/mt7921u.ko
+  LD [M]  drivers/net/wireless/mediatek/mt76/mt7925/mt7925-common.ko
+  LD [M]  drivers/net/wireless/mediatek/mt76/mt7925/mt7925e.ko
+  LD [M]  drivers/net/wireless/mediatek/mt76/mt7925/mt7925u.ko
+  LD [M]  drivers/net/wireless/realtek/rtl8xxxu/rtl8xxxu.ko
+  LD [M]  drivers/net/wireless/realtek/rtw88/rtw88_core.ko
+  LD [M]  drivers/net/wireless/realtek/rtw88/rtw88_8822b.ko
+  LD [M]  drivers/net/wireless/realtek/rtw88/rtw88_8822bs.ko
+  LD [M]  drivers/net/wireless/realtek/rtw88/rtw88_8822be.ko
+  LD [M]  drivers/net/wireless/realtek/rtw88/rtw88_8822c.ko
+  LD [M]  drivers/net/wireless/realtek/rtw88/rtw88_8822bu.ko
+  LD [M]  drivers/net/wireless/realtek/rtw88/rtw88_8822ce.ko
+  LD [M]  drivers/net/wireless/realtek/rtw88/rtw88_8822cs.ko
+  LD [M]  drivers/net/wireless/realtek/rtw88/rtw88_8822cu.ko
+  LD [M]  drivers/net/wireless/realtek/rtw88/rtw88_8723x.ko
+  LD [M]  drivers/net/wireless/realtek/rtw88/rtw88_8703b.ko
+  LD [M]  drivers/net/wireless/realtek/rtw88/rtw88_8723cs.ko
+  LD [M]  drivers/net/wireless/realtek/rtw88/rtw88_8723b.ko
+  LD [M]  drivers/net/wireless/realtek/rtw88/rtw88_8723bs.ko
+  LD [M]  drivers/net/wireless/realtek/rtw88/rtw88_8723d.ko
+  LD [M]  drivers/net/wireless/realtek/rtw88/rtw88_8723ds.ko
+  LD [M]  drivers/net/wireless/realtek/rtw88/rtw88_8723de.ko
+  LD [M]  drivers/net/wireless/realtek/rtw88/rtw88_8723du.ko
+  LD [M]  drivers/net/wireless/realtek/rtw88/rtw88_8821c.ko
+  LD [M]  drivers/net/wireless/realtek/rtw88/rtw88_8821ce.ko
+  LD [M]  drivers/net/wireless/realtek/rtw88/rtw88_8821cs.ko
+  LD [M]  drivers/net/wireless/realtek/rtw88/rtw88_8821cu.ko
+  LD [M]  drivers/net/wireless/realtek/rtw88/rtw88_88xxa.ko
+  LD [M]  drivers/net/wireless/realtek/rtw88/rtw88_8821a.ko
+  LD [M]  drivers/net/wireless/realtek/rtw88/rtw88_8812a.ko
+  LD [M]  drivers/net/wireless/realtek/rtw88/rtw88_8821au.ko
+  LD [M]  drivers/net/wireless/realtek/rtw88/rtw88_8812au.ko
+  LD [M]  drivers/net/wireless/realtek/rtw88/rtw88_8814a.ko
+  LD [M]  drivers/net/wireless/realtek/rtw88/rtw88_8814ae.ko
+  LD [M]  drivers/net/wireless/realtek/rtw88/rtw88_8814au.ko
+  LD [M]  drivers/net/wireless/realtek/rtw88/rtw88_pci.ko
+  LD [M]  drivers/net/wireless/realtek/rtw88/rtw88_sdio.ko
+  LD [M]  drivers/net/wireless/realtek/rtw89/rtw89_core.ko
+  LD [M]  drivers/net/wireless/realtek/rtw88/rtw88_usb.ko
+  LD [M]  drivers/net/wireless/realtek/rtw89/rtw89_8851b.ko
+  LD [M]  drivers/net/wireless/realtek/rtw89/rtw89_8851be.ko
+  LD [M]  drivers/net/wireless/realtek/rtw89/rtw89_8851bu.ko
+  LD [M]  drivers/net/wireless/realtek/rtw89/rtw89_8852a.ko
+  LD [M]  drivers/net/wireless/realtek/rtw89/rtw89_8852ae.ko
+  LD [M]  drivers/net/wireless/realtek/rtw89/rtw89_8852au.ko
+  LD [M]  drivers/net/wireless/realtek/rtw89/rtw89_8852b_common.ko
+  LD [M]  drivers/net/wireless/realtek/rtw89/rtw89_8852b.ko
+  LD [M]  drivers/net/wireless/realtek/rtw89/rtw89_8852be.ko
+  LD [M]  drivers/net/wireless/realtek/rtw89/rtw89_8852bu.ko
+  LD [M]  drivers/net/wireless/realtek/rtw89/rtw89_8852bt.ko
+  LD [M]  drivers/net/wireless/realtek/rtw89/rtw89_8852bte.ko
+  LD [M]  drivers/net/wireless/realtek/rtw89/rtw89_8852c.ko
+  LD [M]  drivers/net/wireless/realtek/rtw89/rtw89_8852ce.ko
+  LD [M]  drivers/net/wireless/realtek/rtw89/rtw89_8852cu.ko
+  LD [M]  drivers/net/wireless/realtek/rtw89/rtw89_8922a.ko
+  LD [M]  drivers/net/wireless/realtek/rtw89/rtw89_8922ae.ko
+  LD [M]  drivers/net/wireless/realtek/rtw89/rtw89_8922au.ko
+  LD [M]  drivers/net/wireless/realtek/rtw89/rtw89_8922d.ko
+  LD [M]  drivers/net/wireless/realtek/rtw89/rtw89_8922de.ko
+  LD [M]  drivers/net/wireless/realtek/rtw89/rtw89_pci.ko
+  LD [M]  drivers/net/wireless/realtek/rtw89/rtw89_usb.ko
+  LD [M]  drivers/net/usb/r8152.ko
+  LD [M]  drivers/net/usb/asix.ko
+  LD [M]  drivers/net/usb/ax88179_178a.ko
+  LD [M]  drivers/net/usb/cdc_ether.ko
+  LD [M]  drivers/net/usb/net1080.ko
+  LD [M]  drivers/net/usb/rndis_host.ko
+  LD [M]  drivers/net/usb/cdc_subset.ko
+  LD [M]  drivers/net/usb/zaurus.ko
+  LD [M]  drivers/net/usb/usbnet.ko
+  LD [M]  drivers/net/usb/cdc_ncm.ko
+  LD [M]  drivers/net/usb/r8153_ecm.ko
+  LD [M]  drivers/net/mdio.ko
+  LD [M]  drivers/net/vmxnet3/vmxnet3.ko
+  LD [M]  drivers/usb/class/cdc-acm.ko
+  LD [M]  drivers/usb/serial/usbserial.ko
+  LD [M]  drivers/usb/serial/ch341.ko
+  LD [M]  drivers/usb/serial/cp210x.ko
+  LD [M]  drivers/usb/serial/ftdi_sio.ko
+  LD [M]  drivers/usb/serial/pl2303.ko
+  LD [M]  drivers/input/joystick/xpad.ko
+  LD [M]  drivers/i2c/algos/i2c-algo-bit.ko
+  LD [M]  drivers/i2c/i2c-mux.ko
+  LD [M]  drivers/media/common/videobuf2/videobuf2-common.ko
+  LD [M]  drivers/media/common/videobuf2/videobuf2-memops.ko
+  LD [M]  drivers/media/common/videobuf2/videobuf2-v4l2.ko
+  LD [M]  drivers/media/common/videobuf2/videobuf2-vmalloc.ko
+  LD [M]  drivers/media/common/uvc.ko
+  LD [M]  drivers/media/usb/uvc/uvcvideo.ko
+  LD [M]  drivers/media/mc/mc.ko
+  LD [M]  drivers/media/v4l2-core/v4l2-async.ko
+  LD [M]  drivers/media/v4l2-core/v4l2-fwnode.ko
+  LD [M]  drivers/media/v4l2-core/v4l2-dv-timings.ko
+  LD [M]  drivers/media/v4l2-core/videodev.ko
+  LD [M]  drivers/media/cec/core/cec.ko
+  LD [M]  drivers/thermal/intel/x86_pkg_temp_thermal.ko
+  LD [M]  drivers/hid/hid-multitouch.ko
+  LD [M]  drivers/hid/i2c-hid/i2c-hid.ko
+  LD [M]  drivers/hid/i2c-hid/i2c-hid-acpi.ko
+  LD [M]  drivers/hid/i2c-hid/i2c-hid-acpi-prp0001.ko
+  LD [M]  drivers/platform/x86/mxm-wmi.ko
+  LD [M]  drivers/bluetooth/hci_uart.ko
+  LD [M]  drivers/bluetooth/btusb.ko
+  LD [M]  drivers/bluetooth/btintel.ko
+  LD [M]  drivers/bluetooth/btbcm.ko
+  LD [M]  drivers/bluetooth/btrtl.ko
+  LD [M]  sound/core/seq/snd-seq-midi.ko
+  LD [M]  sound/core/seq/snd-seq-midi-event.ko
+  LD [M]  sound/core/snd-ctl-led.ko
+  LD [M]  sound/core/snd-rawmidi.ko
+  LD [M]  sound/usb/snd-usb-audio.ko
+  LD [M]  sound/usb/snd-usbmidi-lib.ko
+  LD [M]  sound/hda/codecs/cirrus/snd-hda-codec-cs420x.ko
+  LD [M]  sound/hda/codecs/cirrus/snd-hda-codec-cs421x.ko
+  LD [M]  sound/hda/codecs/hdmi/snd-hda-codec-hdmi.ko
+  LD [M]  sound/hda/codecs/hdmi/snd-hda-codec-simplehdmi.ko
+  LD [M]  sound/hda/codecs/hdmi/snd-hda-codec-intelhdmi.ko
+  LD [M]  sound/hda/codecs/hdmi/snd-hda-codec-atihdmi.ko
+  LD [M]  sound/hda/codecs/hdmi/snd-hda-codec-nvhdmi.ko
+  LD [M]  sound/hda/codecs/hdmi/snd-hda-codec-nvhdmi-mcp.ko
+  LD [M]  sound/hda/codecs/hdmi/snd-hda-codec-tegrahdmi.ko
+  LD [M]  sound/hda/codecs/realtek/snd-hda-codec-realtek-lib.ko
+  LD [M]  sound/hda/codecs/realtek/snd-hda-codec-alc260.ko
+  LD [M]  sound/hda/codecs/realtek/snd-hda-codec-alc262.ko
+  LD [M]  sound/hda/codecs/realtek/snd-hda-codec-alc268.ko
+  LD [M]  sound/hda/codecs/realtek/snd-hda-codec-alc269.ko
+  LD [M]  sound/hda/codecs/realtek/snd-hda-codec-alc662.ko
+  LD [M]  sound/hda/codecs/realtek/snd-hda-codec-alc680.ko
+  LD [M]  sound/hda/codecs/realtek/snd-hda-codec-alc861.ko
+  LD [M]  sound/hda/codecs/realtek/snd-hda-codec-alc861vd.ko
+  LD [M]  sound/hda/codecs/realtek/snd-hda-codec-alc880.ko
+  LD [M]  sound/hda/codecs/realtek/snd-hda-codec-alc882.ko
+  LD [M]  sound/hda/codecs/side-codecs/snd-hda-scodec-component.ko
+  LD [M]  sound/hda/codecs/snd-hda-codec-generic.ko
+  LD [M]  sound/hda/codecs/snd-hda-codec-conexant.ko
+  LD [M]  sound/hda/codecs/snd-hda-codec-idt.ko
+  LD [M]  sound/hda/codecs/snd-hda-codec-via.ko
+  LD [M]  net/netfilter/nf_log_syslog.ko
+  LD [M]  net/netfilter/xt_mark.ko
+  LD [M]  net/netfilter/xt_LOG.ko
+  LD [M]  net/netfilter/xt_MASQUERADE.ko
+  LD [M]  net/netfilter/xt_addrtype.ko
+  LD [M]  net/ipv4/netfilter/nf_reject_ipv4.ko
+  LD [M]  net/ipv4/tcp_bic.ko
+  LD [M]  net/ipv4/tcp_westwood.ko
+  LD [M]  net/ipv4/tcp_htcp.ko
+  LD [M]  net/ipv6/netfilter/nf_reject_ipv6.ko
+  LD [M]  net/bluetooth/bluetooth.ko
+  LD [M]  net/qrtr/qrtr.ko
+  LD [M]  net/qrtr/qrtr-mhi.ko
+  KSYMS   .tmp_vmlinux2.kallsyms.S
+  AS      .tmp_vmlinux2.kallsyms.o
+  LD      vmlinux.unstripped
+  SYSMAP  System.map
+  SORTTAB vmlinux.unstripped
+  OBJCOPY vmlinux
+  GEN     modules.builtin.modinfo
+  GEN     modules.builtin
+  CC      arch/x86/boot/a20.o
+  AS      arch/x86/boot/bioscall.o
+  CC      arch/x86/boot/cmdline.o
+  AS      arch/x86/boot/copy.o
+  HOSTCC  arch/x86/boot/mkcpustr
+  CC      arch/x86/boot/cpuflags.o
+  CC      arch/x86/boot/cpucheck.o
+  CC      arch/x86/boot/early_serial_console.o
+  CC      arch/x86/boot/edd.o
+  CC      arch/x86/boot/main.o
+  CC      arch/x86/boot/memory.o
+  CC      arch/x86/boot/pm.o
+  AS      arch/x86/boot/pmjump.o
+  CC      arch/x86/boot/printf.o
+  CC      arch/x86/boot/regs.o
+  CC      arch/x86/boot/string.o
+  CC      arch/x86/boot/tty.o
+  CC      arch/x86/boot/video.o
+  CC      arch/x86/boot/video-mode.o
+  CC      arch/x86/boot/version.o
+  CC      arch/x86/boot/video-vga.o
+  CC      arch/x86/boot/video-vesa.o
+  CC      arch/x86/boot/video-bios.o
+  LDS     arch/x86/boot/compressed/vmlinux.lds
+  CPUSTR  arch/x86/boot/cpustr.h
+  AS      arch/x86/boot/compressed/kernel_info.o
+  CC      arch/x86/boot/cpu.o
+  AS      arch/x86/boot/compressed/head_64.o
+  VOFFSET arch/x86/boot/compressed/../voffset.h
+  CC      arch/x86/boot/compressed/string.o
+  CC      arch/x86/boot/compressed/cmdline.o
+  CC      arch/x86/boot/compressed/error.o
+  OBJCOPY arch/x86/boot/compressed/vmlinux.bin
+  RELOCS  arch/x86/boot/compressed/vmlinux.relocs
+  HOSTCC  arch/x86/boot/compressed/mkpiggy
+  CC      arch/x86/boot/compressed/cpuflags.o
+  CC      arch/x86/boot/compressed/early_serial_console.o
+  CC      arch/x86/boot/compressed/kaslr.o
+  CC      arch/x86/boot/compressed/ident_map_64.o
+  CC      arch/x86/boot/compressed/idt_64.o
+  AS      arch/x86/boot/compressed/idt_handlers_64.o
+  CC      arch/x86/boot/compressed/pgtable_64.o
+  CC      arch/x86/boot/compressed/acpi.o
+  CC      arch/x86/boot/compressed/efi.o
+  GZIP    arch/x86/boot/compressed/vmlinux.bin.gz
+  CC      arch/x86/boot/compressed/misc.o
+  MKPIGGY arch/x86/boot/compressed/piggy.S
+  AS      arch/x86/boot/compressed/piggy.o
+  LD      arch/x86/boot/compressed/vmlinux
+  ZOFFSET arch/x86/boot/zoffset.h
+  OBJCOPY arch/x86/boot/vmlinux.bin
+  AS      arch/x86/boot/header.o
+  LD      arch/x86/boot/setup.elf
+  OBJCOPY arch/x86/boot/setup.bin
+  BUILD   arch/x86/boot/bzImage
+Kernel: arch/x86/boot/bzImage is ready  (#1)

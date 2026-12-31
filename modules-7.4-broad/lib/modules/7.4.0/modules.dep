@@ -1,0 +1,235 @@
+kernel/fs/configfs/configfs.ko:
+kernel/fs/efivarfs/efivarfs.ko:
+kernel/crypto/kpp.ko:
+kernel/crypto/ecc.ko:
+kernel/crypto/ecdh_generic.ko: kernel/crypto/kpp.ko kernel/crypto/ecc.ko
+kernel/drivers/bus/mhi/host/mhi.ko:
+kernel/drivers/soc/qcom/qmi_helpers.ko:
+kernel/drivers/virtio/virtio_dma_buf.ko:
+kernel/drivers/gpu/drm/display/drm_display_helper.ko: kernel/drivers/media/cec/core/cec.ko
+kernel/drivers/gpu/drm/tiny/bochs.ko:
+kernel/drivers/gpu/drm/drm_panel_backlight_quirks.ko:
+kernel/drivers/gpu/drm/drm_exec.ko:
+kernel/drivers/gpu/drm/drm_gpuvm.ko: kernel/drivers/gpu/drm/drm_exec.ko
+kernel/drivers/gpu/drm/drm_gpusvm_helper.ko:
+kernel/drivers/gpu/drm/drm_buddy.ko:
+kernel/drivers/gpu/drm/drm_suballoc_helper.ko:
+kernel/drivers/gpu/drm/drm_vram_helper.ko: kernel/drivers/gpu/drm/drm_ttm_helper.ko kernel/drivers/gpu/drm/ttm/ttm.ko
+kernel/drivers/gpu/drm/drm_ttm_helper.ko: kernel/drivers/gpu/drm/ttm/ttm.ko
+kernel/drivers/gpu/drm/ttm/ttm.ko:
+kernel/drivers/gpu/drm/scheduler/gpu-sched.ko:
+kernel/drivers/gpu/drm/radeon/radeon.ko: kernel/drivers/gpu/drm/drm_ttm_helper.ko kernel/drivers/gpu/drm/ttm/ttm.ko kernel/drivers/gpu/drm/drm_exec.ko kernel/drivers/i2c/algos/i2c-algo-bit.ko kernel/drivers/gpu/drm/drm_suballoc_helper.ko kernel/drivers/gpu/drm/display/drm_display_helper.ko kernel/drivers/media/cec/core/cec.ko
+kernel/drivers/gpu/drm/amd/amdgpu/amdgpu.ko: kernel/drivers/gpu/drm/drm_buddy.ko kernel/drivers/gpu/drm/amd/amdxcp/amdxcp.ko kernel/drivers/gpu/drm/drm_panel_backlight_quirks.ko kernel/drivers/gpu/drm/scheduler/gpu-sched.ko kernel/drivers/gpu/drm/drm_ttm_helper.ko kernel/drivers/gpu/drm/ttm/ttm.ko kernel/drivers/gpu/drm/drm_exec.ko kernel/drivers/i2c/algos/i2c-algo-bit.ko kernel/drivers/gpu/drm/drm_suballoc_helper.ko kernel/drivers/gpu/drm/display/drm_display_helper.ko kernel/drivers/media/cec/core/cec.ko
+kernel/drivers/gpu/drm/amd/amdxcp/amdxcp.ko:
+kernel/drivers/gpu/drm/i915/i915.ko: kernel/drivers/gpu/drm/drm_buddy.ko kernel/drivers/gpu/drm/ttm/ttm.ko kernel/drivers/i2c/algos/i2c-algo-bit.ko kernel/drivers/gpu/drm/display/drm_display_helper.ko kernel/drivers/media/cec/core/cec.ko
+kernel/drivers/gpu/drm/xe/xe.ko: kernel/drivers/gpu/drm/drm_gpuvm.ko kernel/fs/configfs/configfs.ko kernel/drivers/gpu/drm/drm_gpusvm_helper.ko kernel/drivers/gpu/drm/drm_buddy.ko kernel/drivers/gpu/drm/scheduler/gpu-sched.ko kernel/drivers/gpu/drm/drm_ttm_helper.ko kernel/drivers/gpu/drm/ttm/ttm.ko kernel/drivers/gpu/drm/drm_exec.ko kernel/drivers/i2c/algos/i2c-algo-bit.ko kernel/drivers/gpu/drm/drm_suballoc_helper.ko kernel/drivers/gpu/drm/display/drm_display_helper.ko kernel/drivers/media/cec/core/cec.ko
+kernel/drivers/gpu/drm/vmwgfx/vmwgfx.ko: kernel/drivers/gpu/drm/drm_ttm_helper.ko kernel/drivers/gpu/drm/ttm/ttm.ko
+kernel/drivers/gpu/drm/nouveau/ch7006.ko:
+kernel/drivers/gpu/drm/nouveau/sil164.ko:
+kernel/drivers/gpu/drm/nouveau/nouveau.ko: kernel/drivers/gpu/drm/drm_gpuvm.ko kernel/drivers/gpu/drm/scheduler/gpu-sched.ko kernel/drivers/gpu/drm/drm_ttm_helper.ko kernel/drivers/gpu/drm/ttm/ttm.ko kernel/drivers/gpu/drm/drm_exec.ko kernel/drivers/i2c/algos/i2c-algo-bit.ko kernel/drivers/gpu/drm/display/drm_display_helper.ko kernel/drivers/media/cec/core/cec.ko
+kernel/drivers/gpu/drm/udl/udl.ko:
+kernel/drivers/gpu/drm/qxl/qxl.ko: kernel/drivers/gpu/drm/drm_ttm_helper.ko kernel/drivers/gpu/drm/ttm/ttm.ko kernel/drivers/gpu/drm/drm_exec.ko
+kernel/drivers/gpu/drm/virtio/virtio-gpu.ko: kernel/drivers/virtio/virtio_dma_buf.ko
+kernel/drivers/gpu/drm/vboxvideo/vboxvideo.ko: kernel/drivers/gpu/drm/drm_vram_helper.ko kernel/drivers/gpu/drm/drm_ttm_helper.ko kernel/drivers/gpu/drm/ttm/ttm.ko
+kernel/drivers/misc/tc9564-pci.ko:
+kernel/drivers/net/phy/ax88796b.ko:
+kernel/drivers/net/ethernet/amd/pcnet32.ko:
+kernel/drivers/net/ethernet/aquantia/atlantic/atlantic.ko:
+kernel/drivers/net/ethernet/atheros/atl1c/atl1c.ko:
+kernel/drivers/net/ethernet/atheros/alx/alx.ko: kernel/drivers/net/mdio.ko
+kernel/drivers/net/ethernet/broadcom/bnx2.ko:
+kernel/drivers/net/ethernet/intel/libie/libie.ko:
+kernel/drivers/net/ethernet/intel/libie/libie_adminq.ko:
+kernel/drivers/net/ethernet/intel/libie/libie_fwlog.ko:
+kernel/drivers/net/ethernet/intel/libeth/libeth.ko:
+kernel/drivers/net/ethernet/intel/libeth/libeth_xdp.ko: kernel/drivers/net/ethernet/intel/libeth/libeth.ko
+kernel/drivers/net/ethernet/intel/igb/igb.ko: kernel/drivers/i2c/algos/i2c-algo-bit.ko
+kernel/drivers/net/ethernet/intel/igc/igc.ko:
+kernel/drivers/net/ethernet/intel/ixgbe/ixgbe.ko: kernel/drivers/net/ethernet/intel/libie/libie_fwlog.ko kernel/drivers/net/mdio.ko
+kernel/drivers/net/ethernet/intel/i40e/i40e.ko: kernel/drivers/net/ethernet/intel/libie/libie.ko kernel/drivers/net/ethernet/intel/libie/libie_adminq.ko
+kernel/drivers/net/ethernet/intel/ice/ice.ko: kernel/drivers/net/ethernet/intel/libeth/libeth_xdp.ko kernel/drivers/net/ethernet/intel/libeth/libeth.ko kernel/drivers/net/ethernet/intel/libie/libie.ko kernel/drivers/net/ethernet/intel/libie/libie_adminq.ko kernel/drivers/net/ethernet/intel/libie/libie_fwlog.ko
+kernel/drivers/net/ethernet/realtek/8139cp.ko:
+kernel/drivers/net/ethernet/realtek/8139too.ko:
+kernel/drivers/net/wireless/ath/ath9k/ath9k.ko: kernel/drivers/net/wireless/ath/ath9k/ath9k_common.ko kernel/drivers/net/wireless/ath/ath9k/ath9k_hw.ko kernel/drivers/net/wireless/ath/ath.ko
+kernel/drivers/net/wireless/ath/ath9k/ath9k_hw.ko: kernel/drivers/net/wireless/ath/ath.ko
+kernel/drivers/net/wireless/ath/ath9k/ath9k_common.ko: kernel/drivers/net/wireless/ath/ath9k/ath9k_hw.ko kernel/drivers/net/wireless/ath/ath.ko
+kernel/drivers/net/wireless/ath/ath9k/ath9k_htc.ko: kernel/drivers/net/wireless/ath/ath9k/ath9k_common.ko kernel/drivers/net/wireless/ath/ath9k/ath9k_hw.ko kernel/drivers/net/wireless/ath/ath.ko
+kernel/drivers/net/wireless/ath/ath10k/ath10k_core.ko: kernel/drivers/net/wireless/ath/ath.ko
+kernel/drivers/net/wireless/ath/ath10k/ath10k_pci.ko: kernel/drivers/net/wireless/ath/ath10k/ath10k_core.ko kernel/drivers/net/wireless/ath/ath.ko
+kernel/drivers/net/wireless/ath/ath10k/ath10k_sdio.ko: kernel/drivers/net/wireless/ath/ath10k/ath10k_core.ko kernel/drivers/net/wireless/ath/ath.ko
+kernel/drivers/net/wireless/ath/ath10k/ath10k_usb.ko: kernel/drivers/net/wireless/ath/ath10k/ath10k_core.ko kernel/drivers/net/wireless/ath/ath.ko
+kernel/drivers/net/wireless/ath/ath11k/ath11k.ko: kernel/drivers/soc/qcom/qmi_helpers.ko
+kernel/drivers/net/wireless/ath/ath11k/ath11k_pci.ko: kernel/drivers/bus/mhi/host/mhi.ko kernel/drivers/net/wireless/ath/ath11k/ath11k.ko kernel/drivers/soc/qcom/qmi_helpers.ko
+kernel/drivers/net/wireless/ath/ath12k/ath12k.ko: kernel/drivers/bus/mhi/host/mhi.ko kernel/drivers/soc/qcom/qmi_helpers.ko
+kernel/drivers/net/wireless/ath/ath12k/wifi7/ath12k_wifi7.ko: kernel/drivers/net/wireless/ath/ath12k/ath12k.ko kernel/drivers/bus/mhi/host/mhi.ko kernel/drivers/soc/qcom/qmi_helpers.ko
+kernel/drivers/net/wireless/ath/ath.ko:
+kernel/drivers/net/wireless/broadcom/brcm80211/brcmutil/brcmutil.ko:
+kernel/drivers/net/wireless/broadcom/brcm80211/brcmfmac/brcmfmac.ko: kernel/drivers/net/wireless/broadcom/brcm80211/brcmutil/brcmutil.ko
+kernel/drivers/net/wireless/broadcom/brcm80211/brcmfmac/wcc/brcmfmac-wcc.ko: kernel/drivers/net/wireless/broadcom/brcm80211/brcmfmac/brcmfmac.ko kernel/drivers/net/wireless/broadcom/brcm80211/brcmutil/brcmutil.ko
+kernel/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cyw/brcmfmac-cyw.ko: kernel/drivers/net/wireless/broadcom/brcm80211/brcmfmac/brcmfmac.ko kernel/drivers/net/wireless/broadcom/brcm80211/brcmutil/brcmutil.ko
+kernel/drivers/net/wireless/broadcom/brcm80211/brcmfmac/bca/brcmfmac-bca.ko: kernel/drivers/net/wireless/broadcom/brcm80211/brcmfmac/brcmfmac.ko kernel/drivers/net/wireless/broadcom/brcm80211/brcmutil/brcmutil.ko
+kernel/drivers/net/wireless/intel/iwlwifi/iwlwifi.ko:
+kernel/drivers/net/wireless/intel/iwlwifi/mvm/iwlmvm.ko: kernel/drivers/net/wireless/intel/iwlwifi/iwlwifi.ko
+kernel/drivers/net/wireless/intel/iwlwifi/mld/iwlmld.ko: kernel/drivers/net/wireless/intel/iwlwifi/iwlwifi.ko
+kernel/drivers/net/wireless/mediatek/mt7601u/mt7601u.ko:
+kernel/drivers/net/wireless/mediatek/mt76/mt76.ko:
+kernel/drivers/net/wireless/mediatek/mt76/mt76-usb.ko: kernel/drivers/net/wireless/mediatek/mt76/mt76.ko
+kernel/drivers/net/wireless/mediatek/mt76/mt76-sdio.ko: kernel/drivers/net/wireless/mediatek/mt76/mt76.ko
+kernel/drivers/net/wireless/mediatek/mt76/mt76-connac-lib.ko: kernel/drivers/net/wireless/mediatek/mt76/mt76.ko
+kernel/drivers/net/wireless/mediatek/mt76/mt792x-lib.ko: kernel/drivers/net/wireless/mediatek/mt76/mt76-connac-lib.ko kernel/drivers/net/wireless/mediatek/mt76/mt76.ko
+kernel/drivers/net/wireless/mediatek/mt76/mt792x-usb.ko: kernel/drivers/net/wireless/mediatek/mt76/mt76-usb.ko kernel/drivers/net/wireless/mediatek/mt76/mt792x-lib.ko kernel/drivers/net/wireless/mediatek/mt76/mt76-connac-lib.ko kernel/drivers/net/wireless/mediatek/mt76/mt76.ko
+kernel/drivers/net/wireless/mediatek/mt76/mt7615/mt7615-common.ko: kernel/drivers/net/wireless/mediatek/mt76/mt76-connac-lib.ko kernel/drivers/net/wireless/mediatek/mt76/mt76.ko
+kernel/drivers/net/wireless/mediatek/mt76/mt7615/mt7615e.ko: kernel/drivers/net/wireless/mediatek/mt76/mt7615/mt7615-common.ko kernel/drivers/net/wireless/mediatek/mt76/mt76-connac-lib.ko kernel/drivers/net/wireless/mediatek/mt76/mt76.ko
+kernel/drivers/net/wireless/mediatek/mt76/mt7921/mt7921-common.ko: kernel/drivers/net/wireless/mediatek/mt76/mt792x-lib.ko kernel/drivers/net/wireless/mediatek/mt76/mt76-connac-lib.ko kernel/drivers/net/wireless/mediatek/mt76/mt76.ko
+kernel/drivers/net/wireless/mediatek/mt76/mt7921/mt7921e.ko: kernel/drivers/net/wireless/mediatek/mt76/mt7921/mt7921-common.ko kernel/drivers/net/wireless/mediatek/mt76/mt792x-lib.ko kernel/drivers/net/wireless/mediatek/mt76/mt76-connac-lib.ko kernel/drivers/net/wireless/mediatek/mt76/mt76.ko
+kernel/drivers/net/wireless/mediatek/mt76/mt7921/mt7921s.ko: kernel/drivers/net/wireless/mediatek/mt76/mt76-sdio.ko kernel/drivers/net/wireless/mediatek/mt76/mt7921/mt7921-common.ko kernel/drivers/net/wireless/mediatek/mt76/mt792x-lib.ko kernel/drivers/net/wireless/mediatek/mt76/mt76-connac-lib.ko kernel/drivers/net/wireless/mediatek/mt76/mt76.ko
+kernel/drivers/net/wireless/mediatek/mt76/mt7921/mt7921u.ko: kernel/drivers/net/wireless/mediatek/mt76/mt792x-usb.ko kernel/drivers/net/wireless/mediatek/mt76/mt76-usb.ko kernel/drivers/net/wireless/mediatek/mt76/mt7921/mt7921-common.ko kernel/drivers/net/wireless/mediatek/mt76/mt792x-lib.ko kernel/drivers/net/wireless/mediatek/mt76/mt76-connac-lib.ko kernel/drivers/net/wireless/mediatek/mt76/mt76.ko
+kernel/drivers/net/wireless/mediatek/mt76/mt7925/mt7925-common.ko: kernel/drivers/net/wireless/mediatek/mt76/mt792x-lib.ko kernel/drivers/net/wireless/mediatek/mt76/mt76-connac-lib.ko kernel/drivers/net/wireless/mediatek/mt76/mt76.ko
+kernel/drivers/net/wireless/mediatek/mt76/mt7925/mt7925e.ko: kernel/drivers/net/wireless/mediatek/mt76/mt7925/mt7925-common.ko kernel/drivers/net/wireless/mediatek/mt76/mt792x-lib.ko kernel/drivers/net/wireless/mediatek/mt76/mt76-connac-lib.ko kernel/drivers/net/wireless/mediatek/mt76/mt76.ko
+kernel/drivers/net/wireless/mediatek/mt76/mt7925/mt7925u.ko: kernel/drivers/net/wireless/mediatek/mt76/mt7925/mt7925-common.ko kernel/drivers/net/wireless/mediatek/mt76/mt792x-usb.ko kernel/drivers/net/wireless/mediatek/mt76/mt76-usb.ko kernel/drivers/net/wireless/mediatek/mt76/mt792x-lib.ko kernel/drivers/net/wireless/mediatek/mt76/mt76-connac-lib.ko kernel/drivers/net/wireless/mediatek/mt76/mt76.ko
+kernel/drivers/net/wireless/realtek/rtl8xxxu/rtl8xxxu.ko:
+kernel/drivers/net/wireless/realtek/rtw88/rtw88_core.ko:
+kernel/drivers/net/wireless/realtek/rtw88/rtw88_8822b.ko: kernel/drivers/net/wireless/realtek/rtw88/rtw88_core.ko
+kernel/drivers/net/wireless/realtek/rtw88/rtw88_8822be.ko: kernel/drivers/net/wireless/realtek/rtw88/rtw88_8822b.ko kernel/drivers/net/wireless/realtek/rtw88/rtw88_pci.ko kernel/drivers/net/wireless/realtek/rtw88/rtw88_core.ko
+kernel/drivers/net/wireless/realtek/rtw88/rtw88_8822bs.ko: kernel/drivers/net/wireless/realtek/rtw88/rtw88_sdio.ko kernel/drivers/net/wireless/realtek/rtw88/rtw88_8822b.ko kernel/drivers/net/wireless/realtek/rtw88/rtw88_core.ko
+kernel/drivers/net/wireless/realtek/rtw88/rtw88_8822bu.ko: kernel/drivers/net/wireless/realtek/rtw88/rtw88_usb.ko kernel/drivers/net/wireless/realtek/rtw88/rtw88_8822b.ko kernel/drivers/net/wireless/realtek/rtw88/rtw88_core.ko
+kernel/drivers/net/wireless/realtek/rtw88/rtw88_8822c.ko: kernel/drivers/net/wireless/realtek/rtw88/rtw88_core.ko
+kernel/drivers/net/wireless/realtek/rtw88/rtw88_8822ce.ko: kernel/drivers/net/wireless/realtek/rtw88/rtw88_8822c.ko kernel/drivers/net/wireless/realtek/rtw88/rtw88_pci.ko kernel/drivers/net/wireless/realtek/rtw88/rtw88_core.ko
+kernel/drivers/net/wireless/realtek/rtw88/rtw88_8822cs.ko: kernel/drivers/net/wireless/realtek/rtw88/rtw88_8822c.ko kernel/drivers/net/wireless/realtek/rtw88/rtw88_sdio.ko kernel/drivers/net/wireless/realtek/rtw88/rtw88_core.ko
+kernel/drivers/net/wireless/realtek/rtw88/rtw88_8822cu.ko: kernel/drivers/net/wireless/realtek/rtw88/rtw88_8822c.ko kernel/drivers/net/wireless/realtek/rtw88/rtw88_usb.ko kernel/drivers/net/wireless/realtek/rtw88/rtw88_core.ko
+kernel/drivers/net/wireless/realtek/rtw88/rtw88_8723x.ko: kernel/drivers/net/wireless/realtek/rtw88/rtw88_core.ko
+kernel/drivers/net/wireless/realtek/rtw88/rtw88_8703b.ko: kernel/drivers/net/wireless/realtek/rtw88/rtw88_8723x.ko kernel/drivers/net/wireless/realtek/rtw88/rtw88_core.ko
+kernel/drivers/net/wireless/realtek/rtw88/rtw88_8723cs.ko: kernel/drivers/net/wireless/realtek/rtw88/rtw88_8703b.ko kernel/drivers/net/wireless/realtek/rtw88/rtw88_8723x.ko kernel/drivers/net/wireless/realtek/rtw88/rtw88_sdio.ko kernel/drivers/net/wireless/realtek/rtw88/rtw88_core.ko
+kernel/drivers/net/wireless/realtek/rtw88/rtw88_8723b.ko: kernel/drivers/net/wireless/realtek/rtw88/rtw88_8723x.ko kernel/drivers/net/wireless/realtek/rtw88/rtw88_core.ko
+kernel/drivers/net/wireless/realtek/rtw88/rtw88_8723bs.ko: kernel/drivers/net/wireless/realtek/rtw88/rtw88_8723b.ko kernel/drivers/net/wireless/realtek/rtw88/rtw88_8723x.ko kernel/drivers/net/wireless/realtek/rtw88/rtw88_sdio.ko kernel/drivers/net/wireless/realtek/rtw88/rtw88_core.ko
+kernel/drivers/net/wireless/realtek/rtw88/rtw88_8723d.ko: kernel/drivers/net/wireless/realtek/rtw88/rtw88_8723x.ko kernel/drivers/net/wireless/realtek/rtw88/rtw88_core.ko
+kernel/drivers/net/wireless/realtek/rtw88/rtw88_8723de.ko: kernel/drivers/net/wireless/realtek/rtw88/rtw88_8723d.ko kernel/drivers/net/wireless/realtek/rtw88/rtw88_8723x.ko kernel/drivers/net/wireless/realtek/rtw88/rtw88_pci.ko kernel/drivers/net/wireless/realtek/rtw88/rtw88_core.ko
+kernel/drivers/net/wireless/realtek/rtw88/rtw88_8723ds.ko: kernel/drivers/net/wireless/realtek/rtw88/rtw88_8723d.ko kernel/drivers/net/wireless/realtek/rtw88/rtw88_8723x.ko kernel/drivers/net/wireless/realtek/rtw88/rtw88_sdio.ko kernel/drivers/net/wireless/realtek/rtw88/rtw88_core.ko
+kernel/drivers/net/wireless/realtek/rtw88/rtw88_8723du.ko: kernel/drivers/net/wireless/realtek/rtw88/rtw88_8723d.ko kernel/drivers/net/wireless/realtek/rtw88/rtw88_8723x.ko kernel/drivers/net/wireless/realtek/rtw88/rtw88_usb.ko kernel/drivers/net/wireless/realtek/rtw88/rtw88_core.ko
+kernel/drivers/net/wireless/realtek/rtw88/rtw88_8821c.ko: kernel/drivers/net/wireless/realtek/rtw88/rtw88_core.ko
+kernel/drivers/net/wireless/realtek/rtw88/rtw88_8821ce.ko: kernel/drivers/net/wireless/realtek/rtw88/rtw88_8821c.ko kernel/drivers/net/wireless/realtek/rtw88/rtw88_pci.ko kernel/drivers/net/wireless/realtek/rtw88/rtw88_core.ko
+kernel/drivers/net/wireless/realtek/rtw88/rtw88_8821cs.ko: kernel/drivers/net/wireless/realtek/rtw88/rtw88_8821c.ko kernel/drivers/net/wireless/realtek/rtw88/rtw88_sdio.ko kernel/drivers/net/wireless/realtek/rtw88/rtw88_core.ko
+kernel/drivers/net/wireless/realtek/rtw88/rtw88_8821cu.ko: kernel/drivers/net/wireless/realtek/rtw88/rtw88_8821c.ko kernel/drivers/net/wireless/realtek/rtw88/rtw88_usb.ko kernel/drivers/net/wireless/realtek/rtw88/rtw88_core.ko
+kernel/drivers/net/wireless/realtek/rtw88/rtw88_88xxa.ko: kernel/drivers/net/wireless/realtek/rtw88/rtw88_core.ko
+kernel/drivers/net/wireless/realtek/rtw88/rtw88_8821a.ko: kernel/drivers/net/wireless/realtek/rtw88/rtw88_88xxa.ko kernel/drivers/net/wireless/realtek/rtw88/rtw88_core.ko
+kernel/drivers/net/wireless/realtek/rtw88/rtw88_8812a.ko: kernel/drivers/net/wireless/realtek/rtw88/rtw88_88xxa.ko kernel/drivers/net/wireless/realtek/rtw88/rtw88_core.ko
+kernel/drivers/net/wireless/realtek/rtw88/rtw88_8821au.ko: kernel/drivers/net/wireless/realtek/rtw88/rtw88_8821a.ko kernel/drivers/net/wireless/realtek/rtw88/rtw88_88xxa.ko kernel/drivers/net/wireless/realtek/rtw88/rtw88_usb.ko kernel/drivers/net/wireless/realtek/rtw88/rtw88_core.ko
+kernel/drivers/net/wireless/realtek/rtw88/rtw88_8812au.ko: kernel/drivers/net/wireless/realtek/rtw88/rtw88_8812a.ko kernel/drivers/net/wireless/realtek/rtw88/rtw88_88xxa.ko kernel/drivers/net/wireless/realtek/rtw88/rtw88_usb.ko kernel/drivers/net/wireless/realtek/rtw88/rtw88_core.ko
+kernel/drivers/net/wireless/realtek/rtw88/rtw88_8814a.ko: kernel/drivers/net/wireless/realtek/rtw88/rtw88_core.ko
+kernel/drivers/net/wireless/realtek/rtw88/rtw88_8814ae.ko: kernel/drivers/net/wireless/realtek/rtw88/rtw88_8814a.ko kernel/drivers/net/wireless/realtek/rtw88/rtw88_pci.ko kernel/drivers/net/wireless/realtek/rtw88/rtw88_core.ko
+kernel/drivers/net/wireless/realtek/rtw88/rtw88_8814au.ko: kernel/drivers/net/wireless/realtek/rtw88/rtw88_8814a.ko kernel/drivers/net/wireless/realtek/rtw88/rtw88_usb.ko kernel/drivers/net/wireless/realtek/rtw88/rtw88_core.ko
+kernel/drivers/net/wireless/realtek/rtw88/rtw88_pci.ko: kernel/drivers/net/wireless/realtek/rtw88/rtw88_core.ko
+kernel/drivers/net/wireless/realtek/rtw88/rtw88_sdio.ko: kernel/drivers/net/wireless/realtek/rtw88/rtw88_core.ko
+kernel/drivers/net/wireless/realtek/rtw88/rtw88_usb.ko: kernel/drivers/net/wireless/realtek/rtw88/rtw88_core.ko
+kernel/drivers/net/wireless/realtek/rtw89/rtw89_core.ko:
+kernel/drivers/net/wireless/realtek/rtw89/rtw89_8851b.ko: kernel/drivers/net/wireless/realtek/rtw89/rtw89_core.ko
+kernel/drivers/net/wireless/realtek/rtw89/rtw89_8851be.ko: kernel/drivers/net/wireless/realtek/rtw89/rtw89_8851b.ko kernel/drivers/net/wireless/realtek/rtw89/rtw89_pci.ko kernel/drivers/net/wireless/realtek/rtw89/rtw89_core.ko
+kernel/drivers/net/wireless/realtek/rtw89/rtw89_8851bu.ko: kernel/drivers/net/wireless/realtek/rtw89/rtw89_usb.ko kernel/drivers/net/wireless/realtek/rtw89/rtw89_8851b.ko kernel/drivers/net/wireless/realtek/rtw89/rtw89_core.ko
+kernel/drivers/net/wireless/realtek/rtw89/rtw89_8852a.ko: kernel/drivers/net/wireless/realtek/rtw89/rtw89_core.ko
+kernel/drivers/net/wireless/realtek/rtw89/rtw89_8852ae.ko: kernel/drivers/net/wireless/realtek/rtw89/rtw89_8852a.ko kernel/drivers/net/wireless/realtek/rtw89/rtw89_pci.ko kernel/drivers/net/wireless/realtek/rtw89/rtw89_core.ko
+kernel/drivers/net/wireless/realtek/rtw89/rtw89_8852au.ko: kernel/drivers/net/wireless/realtek/rtw89/rtw89_8852a.ko kernel/drivers/net/wireless/realtek/rtw89/rtw89_usb.ko kernel/drivers/net/wireless/realtek/rtw89/rtw89_core.ko
+kernel/drivers/net/wireless/realtek/rtw89/rtw89_8852b_common.ko: kernel/drivers/net/wireless/realtek/rtw89/rtw89_core.ko
+kernel/drivers/net/wireless/realtek/rtw89/rtw89_8852b.ko: kernel/drivers/net/wireless/realtek/rtw89/rtw89_8852b_common.ko kernel/drivers/net/wireless/realtek/rtw89/rtw89_core.ko
+kernel/drivers/net/wireless/realtek/rtw89/rtw89_8852be.ko: kernel/drivers/net/wireless/realtek/rtw89/rtw89_8852b.ko kernel/drivers/net/wireless/realtek/rtw89/rtw89_8852b_common.ko kernel/drivers/net/wireless/realtek/rtw89/rtw89_pci.ko kernel/drivers/net/wireless/realtek/rtw89/rtw89_core.ko
+kernel/drivers/net/wireless/realtek/rtw89/rtw89_8852bu.ko: kernel/drivers/net/wireless/realtek/rtw89/rtw89_8852b.ko kernel/drivers/net/wireless/realtek/rtw89/rtw89_8852b_common.ko kernel/drivers/net/wireless/realtek/rtw89/rtw89_usb.ko kernel/drivers/net/wireless/realtek/rtw89/rtw89_core.ko
+kernel/drivers/net/wireless/realtek/rtw89/rtw89_8852bt.ko: kernel/drivers/net/wireless/realtek/rtw89/rtw89_8852b_common.ko kernel/drivers/net/wireless/realtek/rtw89/rtw89_core.ko
+kernel/drivers/net/wireless/realtek/rtw89/rtw89_8852bte.ko: kernel/drivers/net/wireless/realtek/rtw89/rtw89_8852bt.ko kernel/drivers/net/wireless/realtek/rtw89/rtw89_8852b_common.ko kernel/drivers/net/wireless/realtek/rtw89/rtw89_pci.ko kernel/drivers/net/wireless/realtek/rtw89/rtw89_core.ko
+kernel/drivers/net/wireless/realtek/rtw89/rtw89_8852c.ko: kernel/drivers/net/wireless/realtek/rtw89/rtw89_core.ko
+kernel/drivers/net/wireless/realtek/rtw89/rtw89_8852ce.ko: kernel/drivers/net/wireless/realtek/rtw89/rtw89_8852c.ko kernel/drivers/net/wireless/realtek/rtw89/rtw89_pci.ko kernel/drivers/net/wireless/realtek/rtw89/rtw89_core.ko
+kernel/drivers/net/wireless/realtek/rtw89/rtw89_8852cu.ko: kernel/drivers/net/wireless/realtek/rtw89/rtw89_8852c.ko kernel/drivers/net/wireless/realtek/rtw89/rtw89_usb.ko kernel/drivers/net/wireless/realtek/rtw89/rtw89_core.ko
+kernel/drivers/net/wireless/realtek/rtw89/rtw89_8922a.ko: kernel/drivers/net/wireless/realtek/rtw89/rtw89_core.ko
+kernel/drivers/net/wireless/realtek/rtw89/rtw89_8922ae.ko: kernel/drivers/net/wireless/realtek/rtw89/rtw89_8922a.ko kernel/drivers/net/wireless/realtek/rtw89/rtw89_pci.ko kernel/drivers/net/wireless/realtek/rtw89/rtw89_core.ko
+kernel/drivers/net/wireless/realtek/rtw89/rtw89_8922au.ko: kernel/drivers/net/wireless/realtek/rtw89/rtw89_8922a.ko kernel/drivers/net/wireless/realtek/rtw89/rtw89_usb.ko kernel/drivers/net/wireless/realtek/rtw89/rtw89_core.ko
+kernel/drivers/net/wireless/realtek/rtw89/rtw89_8922d.ko: kernel/drivers/net/wireless/realtek/rtw89/rtw89_core.ko
+kernel/drivers/net/wireless/realtek/rtw89/rtw89_8922de.ko: kernel/drivers/net/wireless/realtek/rtw89/rtw89_8922d.ko kernel/drivers/net/wireless/realtek/rtw89/rtw89_pci.ko kernel/drivers/net/wireless/realtek/rtw89/rtw89_core.ko
+kernel/drivers/net/wireless/realtek/rtw89/rtw89_pci.ko: kernel/drivers/net/wireless/realtek/rtw89/rtw89_core.ko
+kernel/drivers/net/wireless/realtek/rtw89/rtw89_usb.ko: kernel/drivers/net/wireless/realtek/rtw89/rtw89_core.ko
+kernel/drivers/net/usb/r8152.ko:
+kernel/drivers/net/usb/asix.ko: kernel/drivers/net/usb/usbnet.ko
+kernel/drivers/net/usb/ax88179_178a.ko: kernel/drivers/net/usb/usbnet.ko
+kernel/drivers/net/usb/cdc_ether.ko: kernel/drivers/net/usb/usbnet.ko
+kernel/drivers/net/usb/net1080.ko: kernel/drivers/net/usb/usbnet.ko
+kernel/drivers/net/usb/rndis_host.ko: kernel/drivers/net/usb/cdc_ether.ko kernel/drivers/net/usb/usbnet.ko
+kernel/drivers/net/usb/cdc_subset.ko: kernel/drivers/net/usb/usbnet.ko
+kernel/drivers/net/usb/zaurus.ko: kernel/drivers/net/usb/cdc_ether.ko kernel/drivers/net/usb/usbnet.ko
+kernel/drivers/net/usb/usbnet.ko:
+kernel/drivers/net/usb/cdc_ncm.ko: kernel/drivers/net/usb/cdc_ether.ko kernel/drivers/net/usb/usbnet.ko
+kernel/drivers/net/usb/r8153_ecm.ko: kernel/drivers/net/usb/r8152.ko kernel/drivers/net/usb/cdc_ether.ko kernel/drivers/net/usb/usbnet.ko
+kernel/drivers/net/mdio.ko:
+kernel/drivers/net/vmxnet3/vmxnet3.ko:
+kernel/drivers/usb/class/cdc-acm.ko:
+kernel/drivers/usb/serial/usbserial.ko:
+kernel/drivers/usb/serial/ch341.ko: kernel/drivers/usb/serial/usbserial.ko
+kernel/drivers/usb/serial/cp210x.ko: kernel/drivers/usb/serial/usbserial.ko
+kernel/drivers/usb/serial/ftdi_sio.ko: kernel/drivers/usb/serial/usbserial.ko
+kernel/drivers/usb/serial/pl2303.ko: kernel/drivers/usb/serial/usbserial.ko
+kernel/drivers/input/joystick/xpad.ko:
+kernel/drivers/i2c/algos/i2c-algo-bit.ko:
+kernel/drivers/i2c/i2c-mux.ko:
+kernel/drivers/media/common/videobuf2/videobuf2-common.ko: kernel/drivers/media/mc/mc.ko
+kernel/drivers/media/common/videobuf2/videobuf2-memops.ko: kernel/drivers/media/common/videobuf2/videobuf2-common.ko kernel/drivers/media/mc/mc.ko
+kernel/drivers/media/common/videobuf2/videobuf2-v4l2.ko: kernel/drivers/media/v4l2-core/videodev.ko kernel/drivers/media/common/videobuf2/videobuf2-common.ko kernel/drivers/media/mc/mc.ko
+kernel/drivers/media/common/videobuf2/videobuf2-vmalloc.ko: kernel/drivers/media/common/videobuf2/videobuf2-memops.ko kernel/drivers/media/common/videobuf2/videobuf2-common.ko kernel/drivers/media/mc/mc.ko
+kernel/drivers/media/common/uvc.ko:
+kernel/drivers/media/usb/uvc/uvcvideo.ko: kernel/drivers/media/common/videobuf2/videobuf2-vmalloc.ko kernel/drivers/media/common/videobuf2/videobuf2-memops.ko kernel/drivers/media/common/uvc.ko kernel/drivers/media/common/videobuf2/videobuf2-v4l2.ko kernel/drivers/media/v4l2-core/videodev.ko kernel/drivers/media/common/videobuf2/videobuf2-common.ko kernel/drivers/media/mc/mc.ko
+kernel/drivers/media/mc/mc.ko:
+kernel/drivers/media/v4l2-core/v4l2-async.ko: kernel/drivers/media/v4l2-core/videodev.ko kernel/drivers/media/mc/mc.ko
+kernel/drivers/media/v4l2-core/v4l2-fwnode.ko: kernel/drivers/media/v4l2-core/v4l2-async.ko kernel/drivers/media/v4l2-core/videodev.ko kernel/drivers/media/mc/mc.ko
+kernel/drivers/media/v4l2-core/v4l2-dv-timings.ko:
+kernel/drivers/media/v4l2-core/videodev.ko: kernel/drivers/media/mc/mc.ko
+kernel/drivers/media/cec/core/cec.ko:
+kernel/drivers/thermal/intel/x86_pkg_temp_thermal.ko:
+kernel/drivers/hid/hid-multitouch.ko:
+kernel/drivers/hid/i2c-hid/i2c-hid.ko:
+kernel/drivers/hid/i2c-hid/i2c-hid-acpi.ko: kernel/drivers/hid/i2c-hid/i2c-hid.ko
+kernel/drivers/hid/i2c-hid/i2c-hid-acpi-prp0001.ko: kernel/drivers/hid/i2c-hid/i2c-hid.ko
+kernel/drivers/platform/x86/mxm-wmi.ko:
+kernel/drivers/bluetooth/hci_uart.ko: kernel/net/bluetooth/bluetooth.ko kernel/crypto/ecdh_generic.ko kernel/crypto/kpp.ko kernel/crypto/ecc.ko
+kernel/drivers/bluetooth/btusb.ko: kernel/drivers/bluetooth/btrtl.ko kernel/drivers/bluetooth/btintel.ko kernel/drivers/bluetooth/btbcm.ko kernel/net/bluetooth/bluetooth.ko kernel/crypto/ecdh_generic.ko kernel/crypto/kpp.ko kernel/crypto/ecc.ko
+kernel/drivers/bluetooth/btintel.ko: kernel/net/bluetooth/bluetooth.ko kernel/crypto/ecdh_generic.ko kernel/crypto/kpp.ko kernel/crypto/ecc.ko
+kernel/drivers/bluetooth/btbcm.ko: kernel/net/bluetooth/bluetooth.ko kernel/crypto/ecdh_generic.ko kernel/crypto/kpp.ko kernel/crypto/ecc.ko
+kernel/drivers/bluetooth/btrtl.ko: kernel/net/bluetooth/bluetooth.ko kernel/crypto/ecdh_generic.ko kernel/crypto/kpp.ko kernel/crypto/ecc.ko
+kernel/sound/core/seq/snd-seq-midi.ko: kernel/sound/core/seq/snd-seq-midi-event.ko kernel/sound/core/snd-rawmidi.ko
+kernel/sound/core/seq/snd-seq-midi-event.ko:
+kernel/sound/core/snd-ctl-led.ko:
+kernel/sound/core/snd-rawmidi.ko:
+kernel/sound/usb/snd-usb-audio.ko: kernel/sound/usb/snd-usbmidi-lib.ko kernel/sound/core/snd-rawmidi.ko kernel/drivers/media/mc/mc.ko
+kernel/sound/usb/snd-usbmidi-lib.ko: kernel/sound/core/snd-rawmidi.ko
+kernel/sound/hda/codecs/cirrus/snd-hda-codec-cs420x.ko: kernel/sound/hda/codecs/snd-hda-codec-generic.ko
+kernel/sound/hda/codecs/cirrus/snd-hda-codec-cs421x.ko: kernel/sound/hda/codecs/snd-hda-codec-generic.ko
+kernel/sound/hda/codecs/hdmi/snd-hda-codec-hdmi.ko:
+kernel/sound/hda/codecs/hdmi/snd-hda-codec-simplehdmi.ko:
+kernel/sound/hda/codecs/hdmi/snd-hda-codec-intelhdmi.ko: kernel/sound/hda/codecs/hdmi/snd-hda-codec-hdmi.ko
+kernel/sound/hda/codecs/hdmi/snd-hda-codec-atihdmi.ko: kernel/sound/hda/codecs/hdmi/snd-hda-codec-hdmi.ko
+kernel/sound/hda/codecs/hdmi/snd-hda-codec-nvhdmi.ko: kernel/sound/hda/codecs/hdmi/snd-hda-codec-hdmi.ko
+kernel/sound/hda/codecs/hdmi/snd-hda-codec-nvhdmi-mcp.ko: kernel/sound/hda/codecs/hdmi/snd-hda-codec-simplehdmi.ko
+kernel/sound/hda/codecs/hdmi/snd-hda-codec-tegrahdmi.ko: kernel/sound/hda/codecs/hdmi/snd-hda-codec-hdmi.ko
+kernel/sound/hda/codecs/realtek/snd-hda-codec-realtek-lib.ko: kernel/sound/hda/codecs/snd-hda-codec-generic.ko
+kernel/sound/hda/codecs/realtek/snd-hda-codec-alc260.ko: kernel/sound/hda/codecs/realtek/snd-hda-codec-realtek-lib.ko kernel/sound/hda/codecs/snd-hda-codec-generic.ko
+kernel/sound/hda/codecs/realtek/snd-hda-codec-alc262.ko: kernel/sound/hda/codecs/realtek/snd-hda-codec-realtek-lib.ko kernel/sound/hda/codecs/snd-hda-codec-generic.ko
+kernel/sound/hda/codecs/realtek/snd-hda-codec-alc268.ko: kernel/sound/hda/codecs/realtek/snd-hda-codec-realtek-lib.ko kernel/sound/hda/codecs/snd-hda-codec-generic.ko
+kernel/sound/hda/codecs/realtek/snd-hda-codec-alc269.ko: kernel/sound/hda/codecs/side-codecs/snd-hda-scodec-component.ko kernel/sound/hda/codecs/realtek/snd-hda-codec-realtek-lib.ko kernel/sound/hda/codecs/snd-hda-codec-generic.ko
+kernel/sound/hda/codecs/realtek/snd-hda-codec-alc662.ko: kernel/sound/hda/codecs/realtek/snd-hda-codec-realtek-lib.ko kernel/sound/hda/codecs/snd-hda-codec-generic.ko
+kernel/sound/hda/codecs/realtek/snd-hda-codec-alc680.ko: kernel/sound/hda/codecs/realtek/snd-hda-codec-realtek-lib.ko kernel/sound/hda/codecs/snd-hda-codec-generic.ko
+kernel/sound/hda/codecs/realtek/snd-hda-codec-alc861.ko: kernel/sound/hda/codecs/realtek/snd-hda-codec-realtek-lib.ko kernel/sound/hda/codecs/snd-hda-codec-generic.ko
+kernel/sound/hda/codecs/realtek/snd-hda-codec-alc861vd.ko: kernel/sound/hda/codecs/realtek/snd-hda-codec-realtek-lib.ko kernel/sound/hda/codecs/snd-hda-codec-generic.ko
+kernel/sound/hda/codecs/realtek/snd-hda-codec-alc880.ko: kernel/sound/hda/codecs/realtek/snd-hda-codec-realtek-lib.ko kernel/sound/hda/codecs/snd-hda-codec-generic.ko
+kernel/sound/hda/codecs/realtek/snd-hda-codec-alc882.ko: kernel/sound/hda/codecs/realtek/snd-hda-codec-realtek-lib.ko kernel/sound/hda/codecs/snd-hda-codec-generic.ko
+kernel/sound/hda/codecs/side-codecs/snd-hda-scodec-component.ko:
+kernel/sound/hda/codecs/snd-hda-codec-generic.ko:
+kernel/sound/hda/codecs/snd-hda-codec-conexant.ko: kernel/sound/hda/codecs/snd-hda-codec-generic.ko
+kernel/sound/hda/codecs/snd-hda-codec-idt.ko: kernel/sound/hda/codecs/snd-hda-codec-generic.ko
+kernel/sound/hda/codecs/snd-hda-codec-via.ko: kernel/sound/hda/codecs/snd-hda-codec-generic.ko
+kernel/net/netfilter/nf_log_syslog.ko:
+kernel/net/netfilter/xt_mark.ko:
+kernel/net/netfilter/xt_LOG.ko:
+kernel/net/netfilter/xt_MASQUERADE.ko:
+kernel/net/netfilter/xt_addrtype.ko:
+kernel/net/ipv4/netfilter/nf_reject_ipv4.ko:
+kernel/net/ipv4/tcp_bic.ko:
+kernel/net/ipv4/tcp_westwood.ko:
+kernel/net/ipv4/tcp_htcp.ko:
+kernel/net/ipv6/netfilter/nf_reject_ipv6.ko:
+kernel/net/bluetooth/bluetooth.ko: kernel/crypto/ecdh_generic.ko kernel/crypto/kpp.ko kernel/crypto/ecc.ko
+kernel/net/qrtr/qrtr.ko:
+kernel/net/qrtr/qrtr-mhi.ko: kernel/net/qrtr/qrtr.ko kernel/drivers/bus/mhi/host/mhi.ko

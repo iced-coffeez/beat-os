@@ -68,7 +68,7 @@ find . | cpio -o -H newc | gzip > ../initramfs.cpio
 cd ..
 
 echo "Finding required size for image..."
-BOOT_SIZE=$(du -sb bzImage-7.4 initramfs.cpio | awk '{sum+=$1} END {print sum}')
+BOOT_SIZE=$(du -sb bzImage-7.4 initramfs.cpio firmware modules-7.4 lib_include | awk '{sum+=$1} END {print sum}')
 TOTAL_SIZE=$BOOT_SIZE
 OVERHEAD=$((TOTAL_SIZE / 4))
 IMAGE_SIZE=$((TOTAL_SIZE + OVERHEAD + 536870912))
@@ -163,7 +163,9 @@ sudo cp -a lib_include/. /tmp/beatos/
 # sudo chmod +x /tmp/beatos/lib64/ld-linux-x86-64.so.2
 
 sudo mkdir -p /tmp/beatos/lib/modules
-sudo cp -a modules-7.4/lib/modules/. /tmp/beatos/lib/modules/ # kernel module stuff
+sudo cp -a modules-7.4/lib/modules/. /tmp/beatos/lib/modules/ # kernel module stuff [1/3]
+sudo mkdir -p /tmp/beatos/lib/firmware #                        firmware blob stuff [2/3]
+sudo cp -a firmware/. /tmp/beatos/lib/firmware/ #               firmware blob stuff [3/3]
 sudo rm -f /tmp/beatos/lib/modules/7.4.0/build
 
 # echo "Copying contents... [2/2 Java]"
@@ -250,13 +252,17 @@ if [ ! -f /etc/resolv.conf ]; then
 fi
 
 mount -t tmpfs tmpfs /lib/modules
+mount -t tmpfs tmpfs /lib/firmware
 cp -a /bin /sbin /lib /lib64 /opt /etc /usr /mnt /var /tmp/lower_root
 umount /lib/modules
+umount /lib/firmware
 mount -t tmpfs -o size=1024M tmpfs /tmp/overlay
 mkdir -p /tmp/overlay/upper /tmp/overlay/work
 mount -t overlay overlay -o lowerdir=/tmp/lower_root,upperdir=/tmp/overlay/upper,workdir=/tmp/overlay/work /mnt/root
 mkdir -p /mnt/root/lib/modules
 mount --bind /lib/modules /mnt/root/lib/modules
+mkdir -p /mnt/root/lib/firmware
+mount --bind /lib/firmware /mnt/root/lib/firmware
 
 mkdir -p /mnt/root/dev \
 	/mnt/root/proc \
